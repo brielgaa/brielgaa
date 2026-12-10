@@ -44,7 +44,7 @@ Gosto de problemas em que os dados chegam inconsistentes, de fontes que não con
 
 ### Projetos
 
-**[GeoFusion](https://github.com/brielgaa/geofusion)** · Python · Pandas · Streamlit
+**[GeoFusion](https://github.com/brielgaa/geofusion)** · Python · Pandas · Streamlit<br>
 Conciliação geoespacial entre notificações viárias e registros de recapeamento. Resolve logradouros por evidência (nome, CEP, proximidade e topologia), classifica cada resultado pelo nível de confiança da geometria e mantém trilha de auditoria. Testes automatizados e CI.
 
 #### Acadêmicos — Ciência da Computação
