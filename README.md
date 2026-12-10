@@ -1,86 +1,60 @@
-```text
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠖⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡤⢤⡀⠀⠀⠀⠀⢸⠀⢱⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠳⡀⠈⠢⡀⠀⠀⢀⠀⠈⡄⠀⠀⠀⠀⠀⠀⠀⠀⡔⠦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡤⠊⡹⠀⠀⠘⢄⠀⠈⠲⢖⠈⠀⠀⠱⡀⠀⠀⠀⠀⠀⠀⠀⠙⣄⠈⠢⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠖⠁⢠⠞⠀⠀⠀⠀⠘⡄⠀⠀⠀⠀⠀⠀⠀⢱⠀⠀⠀⠀⠀⠀⠀⠀⠈⡆⠀⠀⠉⠑⠢⢄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⡠⠚⠁⠀⠀⠀⡇⠀⠀⠀⠀⠀⢀⠇⠀⡤⡀⠀⠀⠀⢀⣼⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⢠⣾⣿⣷⣶⣤⣄⣉⠑⣄⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⢀⠞⢁⣴⣾⣿⣿⡆⢇⠀⠀⠀⠀⠀⠸⡀⠀⠂⠿⢦⡰⠀⠀⠋⡄⠀⠀⠀⠀⠀⠀⠀⢰⠁⣿⣿⣿⣿⣿⣿⣿⣿⣷⣌⢆⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⡴⢁⣴⣿⣿⣿⣿⣿⣿⡘⡄⠀⠀⠀⠀⠀⠱⣔⠤⡀⠀⠀⠀⠀⠀⠈⡆⠀⠀⠀⠀⠀⠀⡜⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣮⢣⠀⠀⠀⠀⠀
- ⠀⠀⠀⡼⢠⣾⣿⣿⣿⣿⣿⣿⣿⣧⡘⢆⠀⠀⠀⠀⠀⢃⠑⢌⣦⠀⠩⠉⠀⡜⠀⠀⠀⠀⠀⠀⢠⠃⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣣⡀⠀⠀⠀
- ⠀⠀⢰⢃⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠱⡀⠀⠀⠀⢸⠀⠀⠓⠭⡭⠙⠋⠀⠀⠀⠀⠀⠀⠀⡜⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡱⡄⠀⠀
- ⠀⠀⡏⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇⢃⠀⠀⠀⢸⠀⠀⠀⠀⢰⠀⠀⠀⠀⠀⠀⠀⢀⠜⢁⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⠘⣆⠀
- ⠀⢸⢱⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡘⣆⠀⠀⡆⠀⠀⠀⠀⠘⡄⠀⠀⠀⠀⡠⠖⣡⣾⠁⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⢸⠀
- ⠀⡏⣾⣿⣿⣿⣿⡿⡛⢟⢿⣿⣿⣿⣿⣿⣿⣿⣧⡈⢦⣠⠃⠀⠀⠀⠀⠀⢱⣀⠤⠒⢉⣾⡉⠻⠋⠈⢘⢿⣿⣿⣿⣿⠿⣿⣿⠏⠉⠻⢿⣿⣿⣿⣿⡘⡆
- ⢰⡇⣿⣿⠟⠁⢸⣠⠂⡄⣃⠜⣿⣿⠿⠿⣿⣿⡿⠦⡎⠀⠀⠀⠀⠀⠒⠉⠉⠑⣴⣿⣿⣎⠁⠠⠂⠮⢔⣿⡿⠉⠁⠀⠹⡛⢀⣀⡠⠀⠙⢿⣿⣿⡇⡇
- ⠘⡇⠏⠀⠀⠀⡾⠤⡀⠑⠒⠈⠣⣀⣀⡀⠤⠋⢀⡜⣀⣠⣤⣀⠀⠀⠀⠀⠀⠀⠙⢿⡟⠉⡃⠈⢀⠴⣿⣿⣀⡀⠀⠀⠀⠈⡈⠊⠀⠀⠀⠀⠙⢿⡇⡇
- ⠀⠿⠀⠀⠀⠀⠈⠀⠉⠙⠓⢤⣀⠀⠁⣀⡠⢔⡿⠊⠀⠀⠀⠀⠙⢦⡀⠀⠐⠢⢄⡀⠁⡲⠃⠀⡜⠀⠹⠟⠻⣿⣰⡐⣄⠎⠀⠀⠀⠀⠀⠀⠀⠀⢣⡇
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠁⠀⡜⠀⠀⠀⠀⠀⠀⠀⠀⠱⡀⠀⠀⠀⠙⢦⣀⢀⡴⠁⠀⠀⠀⠀⠉⠁⢱⠈⢆⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⢱⠀⠀⠀⠀⠈⢏⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠈⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠱⡄⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡜⠀⢹⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠘⣆⠀⠀⠀⠀⠀⠀⣰⠃⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡾⠀⠀⠘⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⠁⠀⠀⠀⠀⠀⠀⠸⡄⠀⠀⠀⢀⡴⠁⠀⠀⢀⠇⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢧⠀⠀⠀⠘⢆⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⣧⣠⠤⠖⠋⠀⠀⠀⠀⡸⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠢⡀⠀⠀⠀⠳⢄⠀⠀⠀⠀⠀⠀⠀⢣⠀⠀⠀⠀⠀⠀⠀⠀⡏⠀⠀⠀⠀⠀⠀⢀⡴⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡠⠊⠈⠁⠀⠀⠀⡔⠛⠲⣤⣀⣀⣀⠀⠈⢣⡀⠀⠀⠀⠀⠀⢸⠁⠀⠀⠀⢀⡠⢔⠝⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⢈⠤⠒⣀⠀⠀⠀⠀⣀⠟⠀⠀⠀⠑⠢⢄⡀⠀⠀⠈⡗⠂⠀⠀⠀⠙⢦⠤⠒⢊⡡⠚⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠆⠒⣒⡁⠬⠦⠒⠉⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠒⢺⢠⠤⡀⢀⠤⡀⠠⠷⡊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠣⡀⡱⠧⡀⢰⠓⠤⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
- ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠈⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
+  <img src="./assets/header-light.svg" alt="Gabriel Bitencourt — Analista de Dados | Engenharia de Dados | SQL · Python · Databricks · Power BI | ETL e Automação" width="100%">
+</picture>
 
-         .o8                 o8o            oooo
-        "888                 `"'            `888
-         888oooo.  oooo d8b oooo   .ooooo.   888   .oooooooo  .oooo.
-         d88' `88b `888""8P `888  d88' `88b  888  888' `88b  `P  )88b
-         888   888  888      888  888ooo888  888  888   888   .oP"888
-         888   888  888      888  888    .o  888  `88bod8P'  d8(  888
-         `Y8bod8P' d888b    o888o `Y8bod8P' o888o `8oooooo.  `Y888""8o
-                                                  d"     YD
-                                                  "Y88888P'
+<br>
 
- .-----------------------------------------------------------------------------.
- | (x) (-) (+)                     ~/about.txt                                 |
- |-----------------------------------------------------------------------------|
- |                                                                             |
- |          Building geospatial systems, data pipelines and automation         |
- |                       for operational infrastructure.                       |
- |                                                                             |
- |           GeoFusion matches street records to resurfacing segments          |
- |          and reconstructs routes with geometry and topology checks.         |
- |                                                                             |
- |            GEOINFRA automates inspection workflows with computer            |
- |             vision, image classification and report generation.             |
- |                                  -@brielgaa                                 |
- |                                                                             |
- '-----------------------------------------------------------------------------'
-```
+Trabalho com dados em ambientes corporativos: construo pipelines ETL, automatizo processos que eram manuais, escrevo SQL para consolidar e validar bases e entrego indicadores em Power BI.
 
-<p><img src="./imgs/headings/stack.svg" alt="01 Stack" width="168" height="51"></p>
+Gosto de problemas em que os dados chegam inconsistentes, de fontes que não conversam entre si, e precisam virar algo confiável e auditável.
 
-<p>
-  <img src="./imgs/icons/lang-python.svg" alt="Python" title="Python" width="60" height="60"
-  ><img src="./imgs/icons/lang-typescript.svg" alt="TypeScript" title="TypeScript" width="60" height="60"
-  ><img src="./imgs/icons/lang-geopandas.svg" alt="GeoPandas" title="GeoPandas" width="60" height="60"
-  ><img src="./imgs/icons/lang-shapely.svg" alt="Shapely" title="Shapely" width="60" height="60"
-  ><img src="./imgs/icons/lang-pyproj.svg" alt="pyproj" title="pyproj" width="60" height="60"
-  ><img src="./imgs/icons/lang-pandas.svg" alt="pandas" title="pandas" width="60" height="60"
-  ><img src="./imgs/icons/lang-streamlit.svg" alt="Streamlit" title="Streamlit" width="60" height="60"
-  ><img src="./imgs/icons/lang-react.svg" alt="React" title="React" width="60" height="60"
-  ><img src="./imgs/icons/lang-nextjs.svg" alt="Next.js" title="Next.js" width="60" height="60">
-</p>
+[LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · São Paulo, Brasil
 
-<p><img src="./imgs/headings/social.svg" alt="02 Links" width="162" height="51"></p>
+---
 
-<p>
-  <a href="https://github.com/brielgaa/geofusion"><img src="./imgs/icons/github.svg" alt="GeoFusion" title="GeoFusion" width="60" height="60"></a
-  ><a href="https://www.brielga.dev/"><img src="./imgs/icons/website.svg" alt="Portfolio" title="Portfolio" width="60" height="60"></a
-  ><a href="https://www.linkedin.com/in/gabrieldasilvabitencourt/"><img src="./imgs/icons/linkedin.svg" alt="LinkedIn" title="LinkedIn" width="60" height="60"></a>
-</p>
+### Como trabalho
 
-```text
- brielgaa@github ~ % exit
- logout
- Saving session...completed.
+- **Rastreabilidade antes de velocidade** — cada resultado deve poder ser explicado até a origem.
+- **Pipelines reexecutáveis** — idempotência, cargas incrementais e reprocessamento controlado.
+- **Qualidade como etapa, não como revisão** — validações e testes automatizados dentro do fluxo.
+- **Simplicidade** — a menor solução que resolve o problema e continua fácil de manter.
 
- [Process completed]▌
-```
+### Competências
+
+| Área | O que faço |
+|---|---|
+| Engenharia de dados | Pipelines ETL em Python e PySpark, ingestão incremental, validação e consolidação de fontes heterogêneas |
+| SQL | Consultas analíticas, procedures e preparação de bases para relatórios |
+| Analytics | Indicadores operacionais, modelagem para Power BI e relatórios automatizados |
+| Dados geoespaciais | Geocodificação, matching de logradouros e validação de geometria e topologia |
+| Automação | Extração, transformação e geração de relatórios sem intervenção manual |
+
+### Tecnologias
+
+| Categoria | Ferramentas |
+|---|---|
+| Linguagens | Python · SQL · Java · PHP |
+| Processamento | Pandas · PySpark · Databricks |
+| Bancos de dados | SQL Server · Oracle · SQLite · MySQL |
+| Visualização | Power BI · Streamlit · Plotly |
+| Geoespacial | GeoPandas · Shapely · PyProj · RapidFuzz |
+| Qualidade e automação | pytest · GitHub Actions · Selenium · PowerShell |
+| Ferramentas | Git · GitHub · VS Code |
+
+### Projetos
+
+**[GeoFusion](https://github.com/brielgaa/geofusion)** · Python · Pandas · Streamlit
+Conciliação geoespacial entre notificações viárias e registros de recapeamento. Resolve logradouros por evidência (nome, CEP, proximidade e topologia), classifica cada resultado pelo nível de confiança da geometria e mantém trilha de auditoria. Testes automatizados e CI.
+
+#### Acadêmicos — Ciência da Computação
+
+| Projeto | Stack | Descrição |
+|---|---|---|
+| [Nevou Cortes](https://github.com/brielgaa/barbearia-nevou-cortes) | PHP · MySQL | Sistema web de agendamento com perfis de cliente, barbeiro e administrador |
+| [SistemaGame](https://github.com/brielgaa/Projeto-Java-Uninove---SistemaGame) | Java · Swing | Gestão de jogos, clientes e vendas com modelagem orientada a objetos |
+| [O Estudante Universitário](https://github.com/brielgaa/GODOT-GAME) | Godot · GDScript | Jogo de plataforma 2D desenvolvido em equipe |
+
+### Formação
+
+**Bacharelado em Ciência da Computação** — UNINOVE · 2025–2028 (em andamento)
