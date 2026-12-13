@@ -249,8 +249,8 @@ def button(label, icon, theme, primary):
 
 
 # ------------------------------------------------------------------ cards
-FD = dict(kick=11.5, title=20, st=12, desc=15.5, dlh=21, hl=13.5, hlh=18, chip=12, link=14)   # desktop
-FM = dict(kick=13, title=22, st=13.5, desc=17.5, dlh=24, hl=15.5, hlh=21, chip=13.5, link=16)   # celular
+FD = dict(chips=3, kick=11.5, title=20, st=12, desc=15.5, dlh=21, hl=13.5, hlh=18, chip=12, link=14)   # desktop
+FM = dict(chips=2, kick=13, title=22, st=13.5, desc=17.5, dlh=24, hl=15.5, hlh=21, chip=13.5, link=16)   # celular
 
 
 def card_layout(p, lang, F=FD):
@@ -297,7 +297,7 @@ def card(p, lang, theme, H, F=FD):
         y += 6
     assert y - F["hlh"] - 6 < H - 48, (p["slug"], lang, y, H)
     x, ch = pad, F["chip"] + 12
-    for n in p["tech"]:
+    for n in p["tech"][:F["chips"]]:  # mesmo número de chips em PT e EN
         w = tw(n, F["chip"], 0.62) + 18
         if x + w > W - (tw(p["link"][lang], F["link"], 0.6) + 60):
             break
