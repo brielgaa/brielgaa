@@ -11,7 +11,7 @@ python3 scripts/build.py --check # só confere: falha se algo versionado diferir
 ```
 
 Requisitos: Python 3.10+ (só biblioteca padrão) e Node/npm (apenas para baixar os ícones).
-O workflow `.github/workflows/check-assets.yml` roda o `--check` a cada push que mexe no gerador, nos assets ou nos READMEs.
+Rode o `--check` antes de cada commit. Ele também pode rodar em CI (GitHub Actions) com `npm ci --prefix scripts` seguido de `python scripts/build.py --check`.
 
 ## Onde mudar cada coisa (`scripts/build.py`)
 
