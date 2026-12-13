@@ -10,10 +10,12 @@
 <a href="https://brielga.dev"><img src="https://img.shields.io/badge/Portfolio-8A2BE2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
 <a href="mailto:gsbiten@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"></a>
 
-<img src="https://img.shields.io/badge/Engenharia%20de%20Dados-FF3621?style=flat-square&logo=databricks&logoColor=white" alt="Engenharia de Dados">
-<img src="https://img.shields.io/badge/ETL%20%26%20Pipelines-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="ETL e Pipelines">
-<img src="https://img.shields.io/badge/Analytics-F2C811?style=flat-square&logoColor=black" alt="Analytics">
-<img src="https://img.shields.io/badge/Automa%C3%A7%C3%A3o-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="Automação">
+<p>
+  <img src="https://img.shields.io/badge/Engenharia%20de%20Dados-FF3621?style=flat-square&logo=databricks&logoColor=white" alt="Engenharia de Dados">
+  <img src="https://img.shields.io/badge/ETL%20%26%20Pipelines-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="ETL e Pipelines">
+  <img src="https://img.shields.io/badge/Analytics-F2C811?style=flat-square&logoColor=black" alt="Analytics">
+  <img src="https://img.shields.io/badge/Automa%C3%A7%C3%A3o-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="Automação">
+</p>
 
 ### <img src="./assets/icons/wrench.svg" width="20" align="top"> Linguagens & Ferramentas
 
