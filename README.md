@@ -11,7 +11,7 @@ Construo pipelines em Python e SQL que extraem, validam e mantêm o histórico d
 
 **Também uso** &nbsp; Dados `PySpark` `SQLite` `GeoPandas` &nbsp;·&nbsp; Automação e visão `Selenium` `OpenCV` `TensorFlow` &nbsp;·&nbsp; Qualidade e entrega `pytest` `GitHub Actions` `Docker`
 
-### <img src="./assets/icons/folder-kanban.svg" width="20" height="20" align="top" alt=""> Projetos em destaque
+### <picture><img src="./assets/icons/folder-kanban.svg" width="20" height="20" align="top" alt=""></picture> Projetos em destaque
 
 <p>
 <a href="https://github.com/brielgaa/geofusion"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/card-compact-geofusion-pt-dark.svg"><source media="(max-width: 767px)" srcset="./assets/card-compact-geofusion-pt-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/card-geofusion-pt-dark.svg"><img src="./assets/card-geofusion-pt-light.svg" width="418" alt="GeoFusion (Código público) — Concilia registros de obra com a malha viária e registra o motivo de cada decisão. Geometria validada por evidência independente; divergências vão para revisão humana. 376 testes · consulta por rua e número de 21,8 s para 1,3 s no benchmark do repositório. (abre o código no GitHub)"></picture></a>
@@ -22,7 +22,7 @@ Construo pipelines em Python e SQL que extraem, validam e mantêm o histórico d
 
 <sub>Projetos de uso interno levam ao estudo de caso no portfólio, sem código nem dados da operação.</sub>
 
-### <img src="./assets/icons/workflow.svg" width="20" height="20" align="top" alt=""> Como trabalho
+### <picture><img src="./assets/icons/workflow.svg" width="20" height="20" align="top" alt=""></picture> Como trabalho
 
 <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/principles-compact-pt-dark.svg"><source media="(max-width: 767px)" srcset="./assets/principles-compact-pt-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/principles-pt-dark.svg"><img src="./assets/principles-pt-light.svg" width="840" alt="Como trabalho: Rastreabilidade: cada resultado explicável até a origem; Idempotência: reprocessar não duplica nem corrompe o histórico; Qualidade de dados: validação antes da carga, não depois; Testes automatizados: suítes e CI acompanhando cada mudança; Simplicidade: a menor solução que resolve e segue fácil de manter."></picture>
 

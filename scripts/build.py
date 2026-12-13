@@ -370,7 +370,8 @@ def pic(base, alt, width, href=None, compact=None):
 
 
 def icon_h(n):
-    return f'<img src="./assets/icons/{n}.svg" width="20" height="20" align="top" alt="">'
+    # <picture> evita que o GitHub transforme o ícone decorativo em link sem nome acessível
+    return f'<picture><img src="./assets/icons/{n}.svg" width="20" height="20" align="top" alt=""></picture>'
 
 
 def card_alt(p, lang):

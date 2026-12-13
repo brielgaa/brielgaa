@@ -11,7 +11,7 @@ I build Python and SQL pipelines that extract, validate and keep the history of 
 
 **Also use** &nbsp; Data `PySpark` `SQLite` `GeoPandas` &nbsp;·&nbsp; Automation and vision `Selenium` `OpenCV` `TensorFlow` &nbsp;·&nbsp; Quality and delivery `pytest` `GitHub Actions` `Docker`
 
-### <img src="./assets/icons/folder-kanban.svg" width="20" height="20" align="top" alt=""> Featured projects
+### <picture><img src="./assets/icons/folder-kanban.svg" width="20" height="20" align="top" alt=""></picture> Featured projects
 
 <p>
 <a href="https://github.com/brielgaa/geofusion"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/card-compact-geofusion-en-dark.svg"><source media="(max-width: 767px)" srcset="./assets/card-compact-geofusion-en-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/card-geofusion-en-dark.svg"><img src="./assets/card-geofusion-en-light.svg" width="418" alt="GeoFusion (Public code) — Reconciles roadwork records with the road network and records why each decision was made. Geometry validated by independent evidence; disagreements go to human review. 376 tests · street-and-number lookup from 21.8 s to 1.3 s in the repository benchmark. (opens the code on GitHub)"></picture></a>
@@ -22,7 +22,7 @@ I build Python and SQL pipelines that extract, validate and keep the history of 
 
 <sub>Internal projects link to the case study in my portfolio, with no code or operational data.</sub>
 
-### <img src="./assets/icons/workflow.svg" width="20" height="20" align="top" alt=""> How I work
+### <picture><img src="./assets/icons/workflow.svg" width="20" height="20" align="top" alt=""></picture> How I work
 
 <picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/principles-compact-en-dark.svg"><source media="(max-width: 767px)" srcset="./assets/principles-compact-en-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/principles-en-dark.svg"><img src="./assets/principles-en-light.svg" width="840" alt="How I work: Traceability: every result explainable back to its source; Idempotence: reprocessing never duplicates or corrupts history; Data quality: validation before loading, not after; Automated tests: suites and CI alongside every change; Simplicity: the simplest solution that stays easy to maintain."></picture>
 
