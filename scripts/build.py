@@ -1,6 +1,7 @@
 """Gera os SVGs e os READMEs (PT/EN) do perfil de GitHub.
 
-Uso: python scripts/build.py --si <simple-icons/icons> --lucide <lucide-static/icons>
+Uso: npm ci --prefix scripts && python3 scripts/build.py   (ou --check para só conferir)
+Documentação completa em scripts/README.md.
 Saída: assets/ (SVGs claro/escuro e compactos para celular), README.md e README.en.md
 Ícones: Simple Icons (CC0) e Lucide (ISC), embutidos nos SVGs. Sem imagens externas.
 """
@@ -370,6 +371,18 @@ def icon_h(n):
     return f'<img src="./assets/icons/{n}.svg" width="20" height="20" align="top" alt="">'
 
 
+def card_alt(p, lang):
+    dest = {"pt": ("abre o código no GitHub", "abre o estudo de caso no portfólio"),
+            "en": ("opens the code on GitHub", "opens the case study in the portfolio")}[lang][0 if p["public"] else 1]
+    hls = " ".join(h[lang] + "." for h in p["hl"])
+    return f"{p['title'][lang]} ({p['status'][lang]}) — {p['desc'][lang]} {hls} ({dest})"
+
+
+def principles_alt(lang):
+    i = (1, 2) if lang == "pt" else (3, 4)
+    return TXT[lang]["h_how"] + ": " + "; ".join(f"{q[i[0]]}: {q[i[1]]}" for q in PRINCIPLES) + "."
+
+
 def readme(lang, widths):
     t = TXT[lang]
     L = [pic(f"banner-{lang}", f"Gabriel Bitencourt — {t['title']}. {t['core']}: {', '.join(CORE)}",
@@ -379,22 +392,47 @@ def readme(lang, widths):
     groups = " &nbsp;·&nbsp; ".join(f"{g} " + " ".join(f"`{x}`" for x in xs) for g, xs in t["extra_groups"])
     L += [t["bio"], "", f"**{t['extra']}** &nbsp; {groups}", ""]
     L += [f"### {icon_h('folder-kanban')} {t['h_projects']}", "", "<p>"]
-    L += [pic(f"card-{p['slug']}-{lang}", f"{p['title'][lang]} — {p['desc'][lang]}", "418", p["href"][lang],
+    L += [pic(f"card-{p['slug']}-{lang}", card_alt(p, lang), "418", p["href"][lang],
               compact=f"card-compact-{p['slug']}-{lang}") for p in PROJECTS]
     L += ["</p>", "", f"<sub>{t['projects_note']}</sub>", ""]
     L += [f"### {icon_h('workflow')} {t['h_how']}", "",
-          pic(f"principles-{lang}", t["h_how"], "100%", compact=f"principles-compact-{lang}"), "",
+          pic(f"principles-{lang}", principles_alt(lang), "100%", compact=f"principles-compact-{lang}"), "",
           pic(f"education-{lang}", " — ".join(t["edu"][1:]), "100%", compact=f"education-compact-{lang}"), ""]
     return "\n".join(L)
 
 
+def check():
+    """Gera tudo em uma cópia temporária e compara com o que está versionado."""
+    import filecmp, shutil, subprocess, sys, tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        dst = Path(tmp) / "repo"
+        shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns(".git", "node_modules"))
+        subprocess.run([sys.executable, str(dst / "scripts" / "build.py"), "--si", str(SI), "--lucide", str(LU)],
+                       check=True, stdout=subprocess.DEVNULL)
+        names = sorted({str(f.relative_to(r)) for r in (ROOT, dst) for f in (r / "assets").rglob("*.svg")}
+                       | {"README.md", "README.en.md"})
+        bad = [n for n in names if not ((ROOT / n).exists() and (dst / n).exists()
+                                        and filecmp.cmp(ROOT / n, dst / n, shallow=False))]
+    if bad:
+        raise SystemExit("Desatualizados ou sobrando (rode o gerador e faça commit):\n  " + "\n  ".join(bad))
+    print(f"ok: {len(names)} arquivos idênticos ao que o gerador produz")
+
+
 def main():
     global SI, LU
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--si", type=Path, required=True)
-    ap.add_argument("--lucide", type=Path, required=True)
+    nm = ROOT / "scripts" / "node_modules"
+    ap = argparse.ArgumentParser(description="Gera assets/ e os READMEs do perfil. Ver scripts/README.md.")
+    ap.add_argument("--si", type=Path, default=nm / "simple-icons" / "icons", help="pasta de ícones do Simple Icons")
+    ap.add_argument("--lucide", type=Path, default=nm / "lucide-static" / "icons", help="pasta de ícones do Lucide")
+    ap.add_argument("--check", action="store_true",
+                    help="não grava nada; falha se os arquivos versionados diferirem do que o gerador produziria")
     a = ap.parse_args()
     SI, LU = a.si, a.lucide
+    for d in (SI, LU):
+        if not d.is_dir():
+            raise SystemExit(f"Ícones não encontrados em {d}. Rode: npm ci --prefix scripts")
+    if a.check:
+        return check()
     if A.exists():
         for f in A.rglob("*.svg"):
             f.unlink()
@@ -426,7 +464,7 @@ def main():
                 widths[(lang, i)] = bw
     for lang in TXT:
         (ROOT / TXT[lang]["file"]).write_text(readme(lang, widths), encoding="utf-8")
-    print("ok", H)
+    print(f"ok: {sum(1 for _ in A.rglob('*.svg'))} SVGs e 2 READMEs gerados")
 
 
 if __name__ == "__main__":

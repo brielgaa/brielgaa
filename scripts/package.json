@@ -1,0 +1,9 @@
+{
+  "name": "brielgaa-profile-assets",
+  "private": true,
+  "description": "Ícones usados por scripts/build.py (versões fixadas para builds reproduzíveis)",
+  "dependencies": {
+    "lucide-static": "1.91.0",
+    "simple-icons": "16.41.0"
+  }
+}
