@@ -1,73 +1,29 @@
-<p align="right"><sub><b>PT-BR</b> · <a href="https://github.com/brielgaa/brielgaa/blob/main/README.en.md">EN</a></sub></p>
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/banner-compact-pt-dark.svg"><source media="(max-width: 767px)" srcset="./assets/banner-compact-pt-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/banner-pt-dark.svg"><img src="./assets/banner-pt-light.svg" width="100%" alt="Gabriel Bitencourt — Analista de Dados · Engenharia de Dados. Stack principal: Python, SQL, Databricks, Power BI, SQL Server, Pandas, Git"></picture>
 
-<a href="https://brielga.dev"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/header-compact-pt-dark.svg"><source media="(max-width: 767px)" srcset="./assets/header-compact-pt-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/header-pt-dark.svg"><img src="./assets/header-pt-light.svg" width="100%" alt="Gabriel Bitencourt — Analista de Dados · Engenharia de Dados. SQL, Python, Databricks, Power BI e ETL."></picture></a>
+<p>
+<a href="https://brielga.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-pt-0-dark.svg"><img src="./assets/btn-pt-0-light.svg" width="133" alt="Portfólio"></picture></a>
+<a href="https://www.linkedin.com/in/gabrieldasilvabitencourt"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-pt-1-dark.svg"><img src="./assets/btn-pt-1-light.svg" width="125" alt="LinkedIn"></picture></a>
+<a href="mailto:gsbiten@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-pt-2-dark.svg"><img src="./assets/btn-pt-2-light.svg" width="108" alt="E-mail"></picture></a>
+<a href="https://github.com/brielgaa/brielgaa/blob/main/README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-pt-3-dark.svg"><img src="./assets/btn-pt-3-light.svg" width="116" alt="English"></picture></a>
+</p>
 
-Comecei em 2019 com planilhas e relatórios em operações de saneamento. Hoje trabalho com dados de ponta a ponta: extraio e valido as fontes, construo pipelines em Python e SQL, mantenho o histórico e entrego indicadores em Power BI.
+Construo pipelines em Python e SQL que extraem, validam e mantêm o histórico de dados operacionais até o Power BI. Automatizo o que era manual e trato qualidade de dados como etapa do pipeline, não como revisão no fim.
 
-Os projetos abaixo partem de fontes que não combinam entre si (planilhas exportadas à mão, endereços incompletos, registros de obra) e terminam em dados confiáveis, com o motivo de cada decisão registrado.
+**Também uso:** PySpark · SQLite · GeoPandas · Selenium · OpenCV · TensorFlow · GitHub Actions · pytest · Docker
 
-**[Portfólio e estudos de caso: brielga.dev](https://brielga.dev)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · [gsbiten@gmail.com](mailto:gsbiten@gmail.com) · São Paulo, Brasil
+### <img src="./assets/icons/folder-kanban.svg" width="20" height="20" align="top" alt=""> Projetos em destaque
 
-### <img src="./assets/icons/folder-kanban.svg" width="20" height="20" align="top" alt=""> Projetos
-
-<a href="https://github.com/brielgaa/geofusion"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/card-geofusion-compact-pt-dark.svg"><source media="(max-width: 767px)" srcset="./assets/card-geofusion-compact-pt-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/card-geofusion-pt-dark.svg"><img src="./assets/card-geofusion-pt-light.svg" width="100%" alt="GeoFusion — conciliação geoespacial de registros de obra com a malha viária, com auditoria e testes"></picture></a>
-
-<p align="center">
-<a href="https://brielga.dev/projetos/geoinfra-datahub"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-geoinfra-datahub-pt-dark.svg"><img src="./assets/card-geoinfra-datahub-pt-light.svg" width="384" alt="GeoInfra DataHub — pipeline de captura, validação, histórico e publicação para Power BI"></picture></a>
-<a href="https://brielga.dev/projetos/relatorio-fotografico"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-relatorio-fotografico-pt-dark.svg"><img src="./assets/card-relatorio-fotografico-pt-light.svg" width="384" alt="Relatório fotográfico — classificação de fotos de vistoria e geração de PDF"></picture></a>
-<a href="https://brielga.dev/projetos/prumexa"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-prumexa-pt-dark.svg"><img src="./assets/card-prumexa-pt-light.svg" width="384" alt="Prumexa — aplicativo desktop que reúne rotinas de automação da operação"></picture></a>
-<a href="https://brielga.dev/projetos/geojardins"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-geojardins-pt-dark.svg"><img src="./assets/card-geojardins-pt-light.svg" width="384" alt="GeoJardins — mapa que informa a área responsável por cada endereço"></picture></a>
+<p>
+<a href="https://github.com/brielgaa/geofusion"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-geofusion-pt-dark.svg"><img src="./assets/card-geofusion-pt-light.svg" width="388" alt="GeoFusion — Concilia registros de obra com a malha viária e registra o motivo de cada decisão."></picture></a>
+<a href="https://brielga.dev/projetos/geoinfra-datahub"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-geoinfra-datahub-pt-dark.svg"><img src="./assets/card-geoinfra-datahub-pt-light.svg" width="388" alt="GeoInfra DataHub — Planilhas exportadas à mão viraram um pipeline que captura, valida e versiona dados para o Power BI."></picture></a>
+<a href="https://brielga.dev/projetos/prumexa"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-prumexa-pt-dark.svg"><img src="./assets/card-prumexa-pt-light.svg" width="388" alt="Prumexa — Automação web, consultas, tratamento de planilhas e relatórios reunidos em um só aplicativo Windows."></picture></a>
+<a href="https://brielga.dev/projetos/relatorio-fotografico"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-vistoria-pt-dark.svg"><img src="./assets/card-vistoria-pt-light.svg" width="388" alt="Relatórios de Vistoria — Organiza as fotos de cada vistoria e gera o relatório técnico em PDF automaticamente."></picture></a>
 </p>
 
 <sub>Projetos de uso interno levam ao estudo de caso no portfólio, sem código nem dados da operação.</sub>
 
-### <img src="./assets/icons/chart-no-axes-combined.svg" width="20" height="20" align="top" alt=""> Resultados verificáveis
-
-| Resultado | Contexto e fonte |
-|---|---|
-| **376** testes automatizados | GeoFusion · suíte pública com pytest e CI no GitHub Actions · [repositório](https://github.com/brielgaa/geofusion) |
-| **21,8&nbsp;s&nbsp;→&nbsp;1,3&nbsp;s** | GeoFusion · processo completo de uma consulta textual de rua e número, após índice SQLite com 217.212 trechos; respostas conferidas em 1.000 de 1.000 consultas · [benchmark](https://github.com/brielgaa/geofusion/blob/main/docs/operational-performance.md) |
-| **82** testes automatizados | Prumexa · [estudo de caso](https://brielga.dev/projetos/prumexa) |
-| **≈&nbsp;7,5&nbsp;m** de RMSE | GeoJardins · erro aproximado na validação independente da localização de endereços · [estudo de caso](https://brielga.dev/projetos/geojardins) |
-
-<sub>O benchmark vale para o teste descrito, não para todas as consultas. Números operacionais não são publicados.</sub>
-
 ### <img src="./assets/icons/workflow.svg" width="20" height="20" align="top" alt=""> Como trabalho
 
-<img src="./assets/icons/scan-search.svg" width="16" height="16" align="top" alt=""> **Rastreabilidade:** cada execução do GeoInfra DataHub registra o que entrou, de onde veio e qual foi o resultado; cada decisão do GeoFusion guarda método, confiança e alertas.
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/principles-compact-pt-dark.svg"><source media="(max-width: 767px)" srcset="./assets/principles-compact-pt-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/principles-pt-dark.svg"><img src="./assets/principles-pt-light.svg" width="100%" alt="Como trabalho"></picture>
 
-<img src="./assets/icons/refresh-cw.svg" width="16" height="16" align="top" alt=""> **Reprocessamento seguro:** o hash da captura impede histórico duplicado, e o pacote analítico só é trocado quando a nova versão está completa.
-
-<img src="./assets/icons/shield-check.svg" width="16" height="16" align="top" alt=""> **Validação antes da carga:** arquivos e metadados são conferidos na entrada; geometria é confirmada por evidência independente, não só por nome parecido.
-
-<img src="./assets/icons/flask-conical.svg" width="16" height="16" align="top" alt=""> **Testes e reprodutibilidade:** suítes automatizadas e CI; uma base sintética roda o pipeline inteiro sem expor dados reais, com as limitações documentadas.
-
-<img src="./assets/icons/gauge.svg" width="16" height="16" align="top" alt=""> **Medir antes de otimizar:** benchmark com antes e depois e conferência de que as respostas continuam iguais.
-
-<img src="./assets/icons/feather.svg" width="16" height="16" align="top" alt=""> **O mínimo que resolve:** SQLite e Excel quando bastam. Quando há dúvida, ela fica visível em vez de ser aprovada em silêncio.
-
-### <img src="./assets/icons/wrench.svg" width="20" height="20" align="top" alt=""> Stack
-
-| Área | Tecnologias |
-|---|---|
-| Linguagens e consultas | **Python** · **SQL (T-SQL)** · Java · PHP |
-| Engenharia de dados e ETL | **Databricks** · **Pandas** · PySpark |
-| Bancos de dados | **SQL Server** · SQLite · Oracle · MySQL |
-| Analytics e BI | **Power BI** · Excel · Streamlit · Plotly |
-| Dados geoespaciais | GeoPandas · Shapely · PyProj · NetworkX · RapidFuzz |
-| Automação e imagens | Selenium · OpenCV · TensorFlow · ReportLab · PowerShell |
-| Desenvolvimento e ferramentas | **Git** · GitHub Actions · pytest · Docker · Google Cloud Run · PySide6 · PyInstaller |
-
-<sub>Em negrito, as tecnologias principais.</sub>
-
-### <img src="./assets/icons/book-open.svg" width="20" height="20" align="top" alt=""> Acadêmicos · Ciência da Computação
-
-| Projeto | O que é |
-|---|---|
-| [Nevou Cortes](https://github.com/brielgaa/barbearia-nevou-cortes)<br><sub>PHP · MySQL</sub> | Agendamento web com perfis de cliente, barbeiro e administrador |
-| [SistemaGame](https://github.com/brielgaa/Projeto-Java-Uninove---SistemaGame)<br><sub>Java · Swing</sub> | Gestão de jogos, clientes e vendas com orientação a objetos |
-| [O Estudante Universitário](https://github.com/brielgaa/GODOT-GAME)<br><sub>Godot · GDScript</sub> | Jogo de plataforma 2D feito em equipe |
-
-### <img src="./assets/icons/graduation-cap.svg" width="20" height="20" align="top" alt=""> Formação
-
-**Bacharelado em Ciência da Computação** · UNINOVE · 2025–2028 *(em andamento)*
+<picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/education-compact-pt-dark.svg"><source media="(max-width: 767px)" srcset="./assets/education-compact-pt-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/education-pt-dark.svg"><img src="./assets/education-pt-light.svg" width="100%" alt="Bacharelado em Ciência da Computação — UNINOVE · 2025–2028 · em andamento"></picture>

@@ -1,8 +1,8 @@
-"""Gera os assets (SVG) e os READMEs PT/EN do perfil — três propostas (a, b, c).
+"""Gera os SVGs e os READMEs (PT/EN) do perfil de GitHub.
 
 Uso: python scripts/build.py --si <simple-icons/icons> --lucide <lucide-static/icons>
-Saída: assets/  e  proposals/<a|b|c>/README.md, README.en.md
-Ícones: Simple Icons (CC0) e Lucide (ISC), embutidos nos SVGs.
+Saída: assets/ (SVGs claro/escuro e compactos para celular), README.md e README.en.md
+Ícones: Simple Icons (CC0) e Lucide (ISC), embutidos nos SVGs. Sem imagens externas.
 """
 from __future__ import annotations
 
@@ -18,14 +18,20 @@ LINKEDIN = "https://www.linkedin.com/in/gabrieldasilvabitencourt"
 EMAIL = "gsbiten@gmail.com"
 SANS = "ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace"
+BRAND = "#3D75FF"  # azul do portfólio brielga.dev
+
+# Contraste conferido (WCAG): textos pequenos >= 4,5:1; nome (texto grande) >= 3:1.
 TH = {
     "dark": dict(bg="#0d1117", panel="#151b23", border="#3d444d", text="#f0f6fc", muted="#9198a1",
-                 green="#3fb950", op=".12"),
+                 accent="#86A9FF", op=".12"),
     "light": dict(bg="#ffffff", panel="#f6f8fa", border="#d1d9e0", text="#1f2328", muted="#59636e",
-                  green="#1a7f37", op=".08"),
+                  accent="#2A5BD7", op=".08"),
 }
-TILE_BG = "#212830"  # fundo dos ícones de tecnologia: legível nos dois temas
-INLINE_GREEN = "#2da44e"
+PCOLOR = {  # cor secundária por projeto: (escuro, claro)
+    "green": ("#3fb950", "#1a7f37"), "blue": ("#86A9FF", "#2A5BD7"),
+    "purple": ("#BC8CFF", "#8250DF"), "amber": ("#E3B341", "#9A6700"),
+}
+TILE_BG = "#212830"
 SI: Path
 LU: Path
 
@@ -42,12 +48,12 @@ def lu_inner(n: str) -> str:
     return re.search(r"<svg[^>]*>\s*(.*)</svg>", (LU / f"{n}.svg").read_text(), re.S).group(1).strip()
 
 
-def lu(n: str, x: float, y: float, size: float, color: str, sw: float = 2) -> str:
-    return (f'<g transform="translate({x} {y}) scale({size / 24:.4f})" fill="none" stroke="{color}" '
+def lu(n, x, y, size, color, sw=2.0):
+    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({size / 24:.4f})" fill="none" stroke="{color}" '
             f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{lu_inner(n)}</g>')
 
 
-def wrap(text: str, width: float, fs: float, k: float = 0.54) -> list[str]:
+def wrap(text, width, fs, k=0.53):
     n, out, cur = int(width / (fs * k)), [], ""
     for w in text.split():
         c = f"{cur} {w}".strip()
@@ -59,343 +65,324 @@ def wrap(text: str, width: float, fs: float, k: float = 0.54) -> list[str]:
     return out + ([cur] if cur else [])
 
 
+def tw(text, fs, k=0.56):
+    return len(text) * fs * k
+
+
+def svg(w, h, title, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{h:.0f}" viewBox="0 0 {w:.0f} {h:.0f}" '
+            f'role="img" font-family="{SANS}"><title>{esc(title)}</title>{body}</svg>')
+
+
 # ------------------------------------------------------------------ tecnologias
-TECH = {  # nome: (fonte, ícone, cor do logo)
-    "Python": ("si", "python", "#FFD43B"),
-    "SQL": ("lu", "braces", "#7CB7FF"),
-    "Databricks": ("si", "databricks", "#FF3621"),
-    "Power BI": ("lu", "chart-column", "#F2C811"),
-    "SQL Server": ("lu", "database", "#F25F5C"),
-    "Pandas": ("si", "pandas", "#E70488"),
+TECH = {
+    "Python": ("si", "python", "#FFD43B"), "SQL": ("lu", "braces", "#86A9FF"),
+    "Databricks": ("si", "databricks", "#FF3621"), "Power BI": ("lu", "chart-column", "#F2C811"),
+    "SQL Server": ("lu", "database", "#F25F5C"), "Pandas": ("si", "pandas", "#E70488"),
     "Git": ("si", "git", "#F05032"),
-    "PySpark": ("si", "apachespark", "#E25A1C"),
-    "SQLite": ("si", "sqlite", "#44A8E0"),
-    "GeoPandas": ("si", "geopandas", "#2DBE6C"),
-    "Selenium": ("si", "selenium", "#43B02A"),
-    "OpenCV": ("si", "opencv", "#8C7CF0"),
-    "GitHub Actions": ("si", "githubactions", "#2088FF"),
-    "pytest": ("si", "pytest", "#0A9EDC"),
-    "Docker": ("si", "docker", "#2496ED"),
 }
-CORE = ["Python", "SQL", "Databricks", "Power BI", "SQL Server", "Pandas", "Git"]
-EXTRA = ["PySpark", "SQLite", "GeoPandas", "Selenium", "OpenCV", "GitHub Actions", "pytest", "Docker"]
+CORE = list(TECH)
+EXTRA = ["PySpark", "SQLite", "GeoPandas", "Selenium", "OpenCV", "TensorFlow", "GitHub Actions", "pytest", "Docker"]
 
 
-def tech_glyph(name: str, x: float, y: float, size: float) -> str:
+def glyph(name, x, y, size):
     kind, icon, color = TECH[name]
     if kind == "si":
-        return f'<path transform="translate({x} {y}) scale({size / 24:.4f})" fill="{color}" d="{si_path(icon)}"/>'
+        return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 24:.4f})" fill="{color}" d="{si_path(icon)}"/>'
     return lu(icon, x, y, size, color, 2.2)
-
-
-def tech_tile(name: str) -> str:
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img">'
-            f'<title>{esc(name)}</title><rect width="48" height="48" rx="11" fill="{TILE_BG}"/>'
-            f'{tech_glyph(name, 11, 11, 26)}</svg>')
-
-
-def slug(name: str) -> str:
-    return name.lower().replace(" ", "-")
 
 
 # ------------------------------------------------------------------ textos
 TXT = {
     "pt": dict(
-        title="Analista de Dados · Engenharia de Dados",
-        bio=("Construo pipelines em Python e SQL que extraem, validam e mantêm o histórico de dados operacionais até o Power BI. "
-             "Automatizo o que era manual e trato qualidade de dados como etapa do pipeline, não como revisão no fim."),
-        links=lambda: (f"**[Portfólio](https://brielga.dev)** · [LinkedIn]({LINKEDIN}) · [{EMAIL}](mailto:{EMAIL})"
-                       f" · <sub>PT · [EN]({GH}/brielgaa/blob/main/README.en.md)</sub>"),
-        h_stack="Stack", core="Principal", extra="Complementar",
-        h_projects="Projetos em destaque", h_how="Como trabalho",
-        edu="<sub>Bacharelado em Ciência da Computação · UNINOVE · 2025–2028</sub>",
+        file="README.md", title="Analista de Dados · Engenharia de Dados", core="Stack principal",
+        bio=("Construo pipelines em Python e SQL que extraem, validam e mantêm o histórico de dados operacionais "
+             "até o Power BI. Automatizo o que era manual e trato qualidade de dados como etapa do pipeline, "
+             "não como revisão no fim."),
+        extra="Também uso", h_projects="Projetos em destaque", h_how="Como trabalho",
+        projects_note="Projetos de uso interno levam ao estudo de caso no portfólio, sem código nem dados da operação.",
+        btn=[("Portfólio", "https://brielga.dev", "globe", True), ("LinkedIn", LINKEDIN, "user-round", False),
+             ("E-mail", f"mailto:{EMAIL}", "mail", False),
+             ("English", f"{GH}/brielgaa/blob/main/README.en.md", "languages", False)],
+        edu=("FORMAÇÃO", "Bacharelado em Ciência da Computação", "UNINOVE · 2025–2028 · em andamento"),
     ),
     "en": dict(
-        title="Data Analyst · Data Engineering",
-        bio=("I build Python and SQL pipelines that extract, validate and keep the history of operational data all the way to Power BI. "
-             "I automate what used to be manual and treat data quality as a pipeline step, not a final review."),
-        links=lambda: (f"**[Portfolio](https://brielga.dev/en)** · [LinkedIn]({LINKEDIN}) · [{EMAIL}](mailto:{EMAIL})"
-                       f" · <sub>[PT]({GH}) · EN</sub>"),
-        h_stack="Stack", core="Core", extra="Also use",
-        h_projects="Featured projects", h_how="How I work",
-        edu="<sub>B.Sc. in Computer Science · UNINOVE · 2025–2028</sub>",
+        file="README.en.md", title="Data Analyst · Data Engineering", core="Core stack",
+        bio=("I build Python and SQL pipelines that extract, validate and keep the history of operational data "
+             "all the way to Power BI. I automate what used to be manual and treat data quality as a pipeline step, "
+             "not a final review."),
+        extra="Also use", h_projects="Featured projects", h_how="How I work",
+        projects_note="Internal projects link to the case study in my portfolio, with no code or operational data.",
+        btn=[("Portfolio", "https://brielga.dev/en", "globe", True), ("LinkedIn", LINKEDIN, "user-round", False),
+             ("Email", f"mailto:{EMAIL}", "mail", False), ("Português", GH, "languages", False)],
+        edu=("EDUCATION", "B.Sc. in Computer Science", "UNINOVE · 2025–2028 · in progress"),
     ),
 }
-PRINCIPLES = [  # (ícone, pt título, pt texto, en título, en texto)
+PRINCIPLES = [
     ("scan-search", "Rastreabilidade", "cada resultado explicável até a origem",
      "Traceability", "every result explainable back to its source"),
     ("refresh-cw", "Idempotência", "reprocessar não duplica nem corrompe o histórico",
      "Idempotence", "reprocessing never duplicates or corrupts history"),
     ("shield-check", "Qualidade de dados", "validação antes da carga, não depois",
      "Data quality", "validation before loading, not after"),
-    ("flask-conical", "Testes automatizados", "suítes e CI em cada mudança",
-     "Automated tests", "suites and CI on every change"),
-    ("feather", "Simplicidade", "a menor solução que resolve e continua fácil de manter",
-     "Simplicity", "the smallest solution that works and stays maintainable"),
+    ("flask-conical", "Testes automatizados", "suítes e CI acompanhando cada mudança",
+     "Automated tests", "suites and CI alongside every change"),
+    ("feather", "Simplicidade", "a menor solução que resolve e segue fácil de manter",
+     "Simplicity", "the simplest solution that stays easy to maintain"),
 ]
-
 PROJECTS = [
-    dict(slug="geofusion", icon="map-pinned", href=dict(pt=f"{GH}/geofusion", en=f"{GH}/geofusion"), public=True,
-         title=dict(pt="GeoFusion", en="GeoFusion"),
-         kicker=dict(pt="ENGENHARIA DE DADOS · GEO", en="DATA ENGINEERING · GEO"),
+    dict(slug="geofusion", icon="map-pinned", color="green", public=True,
+         href=dict(pt=f"{GH}/geofusion", en=f"{GH}/geofusion"), title=dict(pt="GeoFusion", en="GeoFusion"),
+         kicker=dict(pt="ENGENHARIA DE DADOS", en="DATA ENGINEERING"),
          status=dict(pt="Código público", en="Public code"),
-         desc=dict(pt="Cruza registros de obra com a malha viária e registra o motivo de cada decisão. Quando as fontes discordam, o caso vai para revisão humana.",
-                   en="Matches roadwork records against the road network and records why each decision was made. When sources disagree, the case goes to human review."),
-         short=dict(pt="Cruza registros de obra com a malha viária e registra o motivo de cada decisão.",
-                    en="Matches roadwork records to the road network and records why each decision was made."),
-         metric=dict(pt="376 testes · consulta de 21,8 s para 1,3 s",
-                     en="376 tests · lookup from 21.8 s to 1.3 s"),
-         tech=["Python", "Pandas", "GeoPandas", "SQLite"], link=dict(pt="Código", en="Code")),
-    dict(slug="geoinfra-datahub", icon="database-zap", public=False,
+         desc=dict(pt="Concilia registros de obra com a malha viária e registra o motivo de cada decisão.",
+                   en="Reconciles roadwork records with the road network and records why each decision was made."),
+         hl=[dict(pt="Geometria validada por evidência independente; divergências vão para revisão humana",
+                  en="Geometry validated by independent evidence; disagreements go to human review"),
+             dict(pt="376 testes · consulta por rua e número de 21,8 s para 1,3 s no benchmark do repositório",
+                  en="376 tests · street-and-number lookup from 21.8 s to 1.3 s in the repository benchmark")],
+         tech=["Python", "GeoPandas", "NetworkX", "SQLite"], link=dict(pt="Código", en="Code")),
+    dict(slug="geoinfra-datahub", icon="database-zap", color="blue", public=False,
          href=dict(pt="https://brielga.dev/projetos/geoinfra-datahub", en="https://brielga.dev/en/projects/geoinfra-datahub"),
          title=dict(pt="GeoInfra DataHub", en="GeoInfra DataHub"),
          kicker=dict(pt="ENGENHARIA DE DADOS", en="DATA ENGINEERING"),
          status=dict(pt="Homologado", en="Validated"),
-         desc=dict(pt="Planilhas exportadas à mão viraram um pipeline que captura, valida, versiona e publica o pacote analítico para o Power BI.",
-                   en="Hand-exported spreadsheets became a pipeline that captures, validates, versions and publishes the analytics package to Power BI."),
-         short=dict(pt="Pipeline que captura, valida, versiona e publica dados operacionais para o Power BI.",
-                    en="Pipeline that captures, validates, versions and publishes operational data to Power BI."),
-         metric=dict(pt="Carga idempotente por hash da captura",
-                     en="Idempotent load keyed by capture hash"),
-         tech=["Python", "SQLite", "Selenium", "Power BI"], link=dict(pt="Estudo de caso", en="Case study")),
-    dict(slug="prumexa", icon="app-window", public=False,
+         desc=dict(pt="Planilhas exportadas à mão viraram um pipeline que captura, valida e versiona dados para o Power BI.",
+                   en="Hand-exported spreadsheets became a pipeline that captures, validates and versions data for Power BI."),
+         hl=[dict(pt="Carga idempotente por hash da captura; reenviar o mesmo arquivo não duplica o histórico",
+                  en="Idempotent load keyed by capture hash; re-sending a file never duplicates history"),
+             dict(pt="O pacote analítico só é trocado quando a nova versão está completa",
+                  en="The analytics package is only swapped once the new version is complete")],
+         tech=["Python", "SQLite", "Power BI", "Selenium"], link=dict(pt="Estudo de caso", en="Case study")),
+    dict(slug="prumexa", icon="app-window", color="purple", public=False,
          href=dict(pt="https://brielga.dev/projetos/prumexa", en="https://brielga.dev/en/projects/prumexa"),
-         title=dict(pt="Prumexa", en="Prumexa"),
-         kicker=dict(pt="AUTOMAÇÃO · DESKTOP", en="AUTOMATION · DESKTOP"),
+         title=dict(pt="Prumexa", en="Prumexa"), kicker=dict(pt="AUTOMAÇÃO · DESKTOP", en="AUTOMATION · DESKTOP"),
          status=dict(pt="Uso interno", en="Internal use"),
-         desc=dict(pt="Automação web, consultas, tratamento de planilhas e relatórios reunidos em um aplicativo Windows modular.",
-                   en="Web automation, lookups, spreadsheet processing and reports in one modular Windows app."),
-         short=dict(pt="Rotinas de automação, consultas e relatórios em um aplicativo Windows modular.",
-                    en="Automation routines, lookups and reports in one modular Windows app."),
-         metric=dict(pt="82 testes · credenciais fora do código",
-                     en="82 tests · credentials kept out of code"),
+         desc=dict(pt="Automação web, consultas, tratamento de planilhas e relatórios reunidos em um só aplicativo Windows.",
+                   en="Web automation, lookups, spreadsheet processing and reports brought into one Windows app."),
+         hl=[dict(pt="Rotinas em módulos independentes sobre a mesma interface; falhas mostram o motivo",
+                  en="Routines as independent modules on one interface; failures show their reason"),
+             dict(pt="82 testes automatizados", en="82 automated tests")],
          tech=["Python", "PySide6", "Selenium", "SQLite"], link=dict(pt="Estudo de caso", en="Case study")),
-    dict(slug="vistoria", icon="scan-eye", public=False,
+    dict(slug="vistoria", icon="scan-eye", color="amber", public=False,
          href=dict(pt="https://brielga.dev/projetos/relatorio-fotografico", en="https://brielga.dev/en/projects/photo-inspection-report"),
          title=dict(pt="Relatórios de Vistoria", en="Inspection Reports"),
-         kicker=dict(pt="VISÃO COMPUTACIONAL", en="COMPUTER VISION"),
-         status=dict(pt="Uso interno", en="Internal use"),
-         desc=dict(pt="Classifica as fotos de cada vistoria, organiza as evidências e gera o relatório técnico em PDF automaticamente.",
-                   en="Classifies each inspection's photos, organizes the evidence and generates the technical PDF report automatically."),
-         short=dict(pt="Classifica as fotos da vistoria e gera o relatório técnico em PDF automaticamente.",
-                    en="Classifies inspection photos and generates the technical PDF report automatically."),
-         metric=dict(pt="Modelo classifica as fotos em 4 tipos",
-                     en="Model sorts photos into 4 types"),
+         kicker=dict(pt="VISÃO COMPUTACIONAL", en="COMPUTER VISION"), status=dict(pt="Uso interno", en="Internal use"),
+         desc=dict(pt="Organiza as fotos de cada vistoria e gera o relatório técnico em PDF automaticamente.",
+                   en="Organizes each inspection's photos and generates the technical PDF report automatically."),
+         hl=[dict(pt="Modelo de visão computacional classifica as fotos em 4 tipos antes de montar o documento",
+                  en="A computer vision model sorts photos into 4 types before the document is built")],
          tech=["Python", "TensorFlow", "OpenCV", "ReportLab"], link=dict(pt="Estudo de caso", en="Case study")),
 ]
 
 
-# ------------------------------------------------------------------ SVGs
-def header(lang: str, theme: str) -> str:
-    t = TH[theme]
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="560" height="70" viewBox="0 0 560 70" role="img">'
-            f'<title>Gabriel Bitencourt — {esc(TXT[lang]["title"])}</title><g font-family="{SANS}">'
-            f'<text x="0" y="32" font-size="32" font-weight="700" fill="{t["green"]}" letter-spacing="-0.6">Gabriel Bitencourt</text>'
-            f'<rect x="0" y="45" width="3" height="20" rx="1.5" fill="{t["green"]}"/>'
-            f'<text x="12" y="61" font-size="17" fill="{t["muted"]}">{esc(TXT[lang]["title"])}</text></g></svg>')
-
-
-def banner(lang: str, theme: str, compact: bool = False) -> str:
-    """Proposta B: nome, título e stack principal no mesmo painel."""
-    t = TH[theme]
-    W, H = (434, 214) if compact else (880, 150)
-    tiles = ""
-    x0, y0 = (26, 150) if compact else (520, 52)
-    step = 54 if compact else 48
+# ------------------------------------------------------------------ cabeçalho
+def banner(lang, theme, compact=False):
+    t, c = TH[theme], TXT[lang]
+    if compact:
+        W, cols, x0, y0, chh = 434, 2, 24, 156, 38
+    else:
+        W, cols, x0, y0, chh = 880, 4, 36, 168, 40
+    cw = (W - 2 * x0 + 8) / cols
+    rows = -(-len(CORE) // cols)
+    H = y0 + rows * (chh + 8) + 20
+    nfs, sfs = (34, 17) if compact else (46, 21)
+    b = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="{t["panel"]}" stroke="{t["border"]}"/>'
+         f'<rect x="1" y="26" width="4" height="{60 if compact else 72}" rx="2" fill="{BRAND}"/>'
+         f'<text x="{x0}" y="{62 if compact else 74}" font-size="{nfs}" font-weight="800" fill="{BRAND}" letter-spacing="-1">Gabriel Bitencourt</text>'
+         f'<text x="{x0}" y="{94 if compact else 112}" font-size="{sfs}" font-weight="500" fill="{t["text"]}">{esc(c["title"])}</text>'
+         f'<text x="{x0}" y="{y0 - 16}" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="{t["muted"]}">{esc(c["core"].upper())}</text>'
+         f'<line x1="{x0 + tw(c["core"].upper(), 11.5, 0.8) + 12:.0f}" y1="{y0 - 20}" x2="{W - x0}" y2="{y0 - 20}" stroke="{t["border"]}"/>')
     for i, n in enumerate(CORE):
-        x = x0 + (i % (7 if compact else 7)) * step
-        tiles += (f'<g><title>{esc(n)}</title><rect x="{x}" y="{y0}" width="{step - 8}" height="{step - 8}" rx="10" fill="{TILE_BG}"/>'
-                  f'{tech_glyph(n, x + (step - 8 - 24) / 2, y0 + (step - 8 - 24) / 2, 24)}</g>')
-    label_y = y0 - 12
-    label = TXT[lang]["core"].upper()
-    name_fs = 32 if compact else 36
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img">'
-            f'<title>Gabriel Bitencourt — {esc(TXT[lang]["title"])}. {", ".join(CORE)}</title>'
-            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t["panel"]}" stroke="{t["border"]}"/>'
-            f'<g font-family="{SANS}"><text x="26" y="{58 if not compact else 54}" font-size="{name_fs}" font-weight="700" fill="{t["green"]}" letter-spacing="-0.6">Gabriel Bitencourt</text>'
-            f'<rect x="26" y="{74 if not compact else 70}" width="3" height="20" rx="1.5" fill="{t["green"]}"/>'
-            f'<text x="38" y="{90 if not compact else 86}" font-size="17" fill="{t["muted"]}">{esc(TXT[lang]["title"])}</text>'
-            f'<text x="{x0}" y="{label_y}" font-size="11" font-weight="600" letter-spacing="1.6" fill="{t["muted"]}">{esc(label)}</text></g>'
-            f'{tiles}</svg>')
+        x = x0 + (i % cols) * cw
+        y = y0 + (i // cols) * (chh + 8)
+        w = cw - 8
+        assert tw(n, 14.5, 0.6) + chh + 8 < w, (n, w)
+        b += (f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{chh}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+              f'<rect x="{x + 6:.1f}" y="{y + 6}" width="{chh - 12}" height="{chh - 12}" rx="7" fill="{TILE_BG}"/>'
+              f'{glyph(n, x + 6 + (chh - 12 - 18) / 2, y + 6 + (chh - 12 - 18) / 2, 18)}'
+              f'<text x="{x + chh + 4:.1f}" y="{y + chh / 2 + 5}" font-size="14.5" font-weight="600" fill="{t["text"]}">{esc(n)}</text>')
+    return svg(W, H, f"Gabriel Bitencourt — {c['title']}. {c['core']}: {', '.join(CORE)}", b)
 
 
-def chips(tech, x, y, t, max_x, fs=12):
-    out = ""
-    for n in tech:
-        w = 0.62 * fs * len(n) + 16
-        if x + w > max_x:
-            break
-        out += (f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="22" rx="6" fill="{t["green"]}" fill-opacity="{t["op"]}" stroke="{t["green"]}" stroke-opacity=".3"/>'
-                f'<text x="{x + w / 2:.1f}" y="{y + 15.2}" text-anchor="middle" font-family="{MONO}" font-size="{fs}" fill="{t["green"]}">{esc(n)}</text>')
-        x += w + 6
-    return out
-
-
-def card(p: dict, lang: str, theme: str, H: int, slim: bool = False) -> str:
+# ------------------------------------------------------------------ botões de link
+def button(label, icon, theme, primary):
     t = TH[theme]
+    fs, H = 14, 36
+    W = int(tw(label, fs, 0.6) + 58)
+    fill, stroke = (BRAND, BRAND) if primary else (t["panel"], t["border"])
+    fg = "#ffffff" if primary else t["text"]
+    body = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{fill}" stroke="{stroke}"/>'
+            f'{lu(icon, 15, 9, 18, "#ffffff" if primary else t["accent"])}'
+            f'<text x="41" y="23" font-size="{fs}" font-weight="600" fill="{fg}">{esc(label)}</text>')
+    return svg(W, H, label, body), W
+
+
+# ------------------------------------------------------------------ cards
+def card_layout(p, lang):
     W, pad = 434, 22
-    title = p["title"][lang]
-    st = p["status"][lang]
-    st_w = 6.9 * len(st) + 26
-    dot = t["green"] if p["public"] else t["muted"]
-    y = 92
-    body = ""
-    desc = wrap(p["short" if slim else "desc"][lang], W - 2 * pad, 14.5)
-    for ln in desc:
-        body += f'<text x="{pad}" y="{y}" font-size="14.5" fill="{t["text"]}">{esc(ln)}</text>'
-        y += 20
-    y += 8
-    for i, ln in enumerate(wrap(p["metric"][lang], W - 2 * pad - 20, 13.5)):
-        if i == 0:
-            body += lu("sparkle" if False else "trending-up", pad, y - 12, 14, t["green"])
-        body += f'<text x="{pad + 20}" y="{y}" font-size="13.5" font-weight="600" fill="{t["green"]}">{esc(ln)}</text>'
-        y += 18
-    bottom = y
-    assert pad + 48 + len(p["kicker"][lang]) * 8.3 < W - pad - st_w - 6, ("kicker", p["slug"], lang)
-    assert bottom < H - 40, (p["slug"], lang, bottom, H)
-    link = p["link"][lang]
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" font-family="{SANS}">'
-            f'<title>{esc(title)}: {esc(p["short"][lang])} {esc(p["metric"][lang])}</title>'
-            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["bg"]}" stroke="{t["border"]}"/>'
-            f'<rect x=".5" y="12" width="3" height="40" rx="1.5" fill="{t["green"]}"/>'
-            f'<rect x="{pad}" y="18" width="36" height="36" rx="9" fill="{t["green"]}" fill-opacity="{t["op"]}" stroke="{t["green"]}" stroke-opacity=".35"/>'
-            f'{lu(p["icon"], pad + 8, 26, 20, t["green"])}'
-            f'<text x="{pad + 48}" y="31" font-size="11" font-weight="600" letter-spacing="1.4" fill="{t["muted"]}">{esc(p["kicker"][lang])}</text>'
-            f'<text x="{pad + 48}" y="52" font-size="19" font-weight="700" fill="{t["text"]}">{esc(title)}</text>'
-            f'<rect x="{W - pad - st_w:.1f}" y="18" width="{st_w:.1f}" height="20" rx="10" fill="none" stroke="{t["border"]}"/>'
-            f'<circle cx="{W - pad - st_w + 11:.1f}" cy="28" r="3.2" fill="{dot}"/>'
-            f'<text x="{W - pad - st_w + 19:.1f}" y="32" font-size="11.5" fill="{t["muted"]}">{esc(st)}</text>'
-            f'<line x1="{pad}" y1="66" x2="{W - pad}" y2="66" stroke="{t["border"]}"/>'
-            f'{body}{chips(p["tech"], pad, H - 36, t, W - 130)}'
-            f'<text x="{W - pad - 18}" y="{H - 20}" text-anchor="end" font-size="13.5" font-weight="600" fill="{t["green"]}">{esc(link)}</text>'
-            f'{lu("arrow-up-right", W - pad - 16, H - 32, 15, t["green"])}</svg>')
+    d = wrap(p["desc"][lang], W - 2 * pad, 15.5)
+    hls = [wrap(h[lang], W - 2 * pad - 22, 13.5) for h in p["hl"]]
+    h = 98 + (len(d) - 1) * 21 + 12 + 18 + sum(len(x) * 18 + 8 for x in hls) + 44
+    return d, hls, h
 
 
-def card_height(p: dict, lang: str, slim: bool) -> int:
-    d = wrap(p["short" if slim else "desc"][lang], 434 - 44, 14.5)
-    m = wrap(p["metric"][lang], 434 - 64, 13.5)
-    return 92 + len(d) * 20 + 8 + len(m) * 18 + 44
+def card(p, lang, theme, H):
+    t = TH[theme]
+    col = PCOLOR[p["color"]][0 if theme == "dark" else 1]
+    W, pad = 434, 22
+    d, hls, _ = card_layout(p, lang)
+    title, st = p["title"][lang], p["status"][lang]
+    st_w = tw(st, 12, 0.56) + 30
+    assert pad + 50 + tw(p["kicker"][lang], 11.5, 0.74) < W - pad - st_w - 6, ("kicker", p["slug"], lang)
+    b = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+         f'<path d="M14 .5 H{W - 14} a13.5 13.5 0 0 1 13.5 13.5 V4 H.5 V14 A13.5 13.5 0 0 1 14 .5Z" fill="{col}" opacity="0"/>'
+         f'<rect x="22" y="0" width="{W - 44}" height="3" rx="1.5" fill="{col}"/>'
+         f'<rect x="{pad}" y="22" width="38" height="38" rx="10" fill="{col}" fill-opacity="{t["op"]}" stroke="{col}" stroke-opacity=".45"/>'
+         f'{lu(p["icon"], pad + 9, 31, 20, col)}'
+         f'<text x="{pad + 50}" y="36" font-size="11.5" font-weight="700" letter-spacing="1.3" fill="{t["muted"]}">{esc(p["kicker"][lang])}</text>'
+         f'<text x="{pad + 50}" y="58" font-size="20" font-weight="700" fill="{t["text"]}">{esc(title)}</text>'
+         f'<rect x="{W - pad - st_w:.1f}" y="22" width="{st_w:.1f}" height="22" rx="11" fill="none" stroke="{t["border"]}"/>'
+         f'<circle cx="{W - pad - st_w + 12:.1f}" cy="33" r="3.5" fill="{col if p["public"] else t["muted"]}"/>'
+         f'<text x="{W - pad - st_w + 21:.1f}" y="37.2" font-size="12" fill="{t["muted"]}">{esc(st)}</text>'
+         f'<line x1="{pad}" y1="74" x2="{W - pad}" y2="74" stroke="{t["border"]}"/>')
+    y = 98
+    for ln in d:
+        b += f'<text x="{pad}" y="{y}" font-size="15.5" fill="{t["text"]}">{esc(ln)}</text>'
+        y += 21
+    y += 12
+    for lines in hls:
+        b += lu("check", pad, y - 13, 15, col, 2.6)
+        for ln in lines:
+            b += f'<text x="{pad + 22}" y="{y}" font-size="13.5" font-weight="600" fill="{col}">{esc(ln)}</text>'
+            y += 18
+        y += 8
+    assert y < H - 40, (p["slug"], lang, y, H)
+    x = pad
+    for n in p["tech"]:
+        w = tw(n, 12, 0.62) + 18
+        if x + w > W - 150:
+            break
+        b += (f'<rect x="{x:.1f}" y="{H - 40}" width="{w:.1f}" height="24" rx="7" fill="{col}" fill-opacity="{t["op"]}" stroke="{col}" stroke-opacity=".35"/>'
+              f'<text x="{x + w / 2:.1f}" y="{H - 23.6}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{col}">{esc(n)}</text>')
+        x += w + 6
+    b += (f'<text x="{W - pad - 20}" y="{H - 23}" text-anchor="end" font-size="14" font-weight="700" fill="{col}">{esc(p["link"][lang])}</text>'
+          f'{lu("arrow-up-right", W - pad - 17, H - 36, 16, col, 2.4)}')
+    alt = f'{title}: {p["desc"][lang]} ' + " ".join(h[lang] + "." for h in p["hl"])
+    return svg(W, H, alt, b)
 
 
-def principles(lang: str, theme: str, compact: bool = False) -> str:
-    """Proposta B: cinco princípios em faixa (ou grade compacta no celular)."""
+# ------------------------------------------------------------------ como trabalho
+def principles(lang, theme, compact=False):
     t = TH[theme]
     cols = 2 if compact else 5
-    W = 434 if compact else 880
-    cw = (W - (cols - 1) * 10) / cols
-    ch = 116 if compact else 126
+    W, gap, ch = (434 if compact else 880), 10, (158 if compact else 150)
+    cw = (W - (cols - 1) * gap) / cols
     rows = -(-len(PRINCIPLES) // cols)
-    H = rows * ch + (rows - 1) * 10
-    out = ""
+    H = rows * ch + (rows - 1) * gap
+    b = ""
     for i, (ic, pt_t, pt_d, en_t, en_d) in enumerate(PRINCIPLES):
         title, desc = (pt_t, pt_d) if lang == "pt" else (en_t, en_d)
-        x = (i % cols) * (cw + 10)
-        y = (i // cols) * (ch + 10)
-        lines = wrap(desc, cw - 28, 12.5, 0.5)
-        assert len(lines) <= 3, (title, lines)
-        out += (f'<rect x="{x + .5:.1f}" y="{y + .5}" width="{cw - 1:.1f}" height="{ch - 1}" rx="10" fill="{t["panel"]}" stroke="{t["border"]}"/>'
-                f'{lu(ic, x + 14, y + 14, 18, t["green"])}'
-                f'<text x="{x + 14:.1f}" y="{y + 54}" font-size="14" font-weight="700" fill="{t["text"]}">{esc(title)}</text>'
-                + "".join(f'<text x="{x + 14:.1f}" y="{y + 74 + k * 16}" font-size="12.5" fill="{t["muted"]}">{esc(l)}</text>' for k, l in enumerate(lines)))
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" font-family="{SANS}">'
-            f'<title>{esc(TXT[lang]["h_how"])}</title>{out}</svg>')
+        x, y = (i % cols) * (cw + gap), (i // cols) * (ch + gap)
+        tfs, dfs = (16, 15) if compact else (13.5, 13)
+        lines = wrap(desc, cw - 30, dfs, 0.52)
+        assert len(lines) <= 3 and tw(title, 14, 0.5) < cw - 26, (title, lines)
+        b += (f'<rect x="{x + .5:.1f}" y="{y + .5}" width="{cw - 1:.1f}" height="{ch - 1}" rx="12" fill="{t["panel"]}" stroke="{t["border"]}"/>'
+              f'<rect x="{x + 16:.1f}" y="{y + 16}" width="34" height="34" rx="9" fill="{BRAND}" fill-opacity="{t["op"]}"/>'
+              f'{lu(ic, x + 24, y + 24, 18, t["accent"])}'
+              f'<text x="{x + 15:.1f}" y="{y + 74}" font-size="{tfs}" font-weight="700" fill="{t["text"]}">{esc(title)}</text>'
+              + "".join(f'<text x="{x + 16:.1f}" y="{y + 96 + k * (dfs + 4)}" font-size="{dfs}" fill="{t["muted"]}">{esc(l)}</text>'
+                        for k, l in enumerate(lines)))
+    return svg(W, H, TXT[lang]["h_how"] + ": " + "; ".join((p[1] if lang == "pt" else p[3]) for p in PRINCIPLES), b)
 
 
-def inline_icon(n: str) -> str:
-    raw = re.sub(r"<!--.*?-->\s*", "", (LU / f"{n}.svg").read_text(), flags=re.S)
-    return raw.replace("currentColor", INLINE_GREEN)
+# ------------------------------------------------------------------ formação
+def education(lang, theme, compact=False):
+    t = TH[theme]
+    label, degree, detail = TXT[lang]["edu"]
+    W, H = (434, 96) if compact else (880, 68)
+    iy = 18 if compact else 16
+    b = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["panel"]}" stroke="{t["border"]}"/>'
+         f'<rect x="16" y="{iy}" width="36" height="36" rx="9" fill="{BRAND}" fill-opacity="{t["op"]}"/>'
+         f'{lu("graduation-cap", 24, iy + 8, 20, t["accent"])}')
+    if compact:
+        b += (f'<text x="66" y="32" font-size="11" font-weight="700" letter-spacing="1.4" fill="{t["muted"]}">{label}</text>'
+              f'<text x="66" y="54" font-size="15" font-weight="700" fill="{t["text"]}">{esc(degree)}</text>'
+              f'<text x="66" y="76" font-size="13.5" fill="{t["muted"]}">{esc(detail)}</text>')
+        assert 66 + tw(degree, 15, 0.58) < W - 12, degree
+    else:
+        b += (f'<text x="66" y="30" font-size="11" font-weight="700" letter-spacing="1.4" fill="{t["muted"]}">{label}</text>'
+              f'<text x="66" y="51" font-size="16.5" font-weight="700" fill="{t["text"]}">{esc(degree)}</text>'
+              f'<text x="{W - 22}" y="42" text-anchor="end" font-size="14" fill="{t["muted"]}">{esc(detail)}</text>')
+    return svg(W, H, f"{degree} — {detail}", b)
 
 
 # ------------------------------------------------------------------ README
-def pic(base: str, alt: str, width: str, href: str | None = None, compact: str | None = None, p: str = "./assets") -> str:
-    srcs = ""
+def pic(base, alt, width, href=None, compact=None):
+    s = ""
     if compact:
-        srcs += (f'<source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="{p}/{compact}-dark.svg">'
-                 f'<source media="(max-width: 767px)" srcset="{p}/{compact}-light.svg">')
-    srcs += f'<source media="(prefers-color-scheme: dark)" srcset="{p}/{base}-dark.svg">'
-    tag = f'<picture>{srcs}<img src="{p}/{base}-light.svg" width="{width}" alt="{esc(alt)}"></picture>'
+        s += (f'<source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/{compact}-dark.svg">'
+              f'<source media="(max-width: 767px)" srcset="./assets/{compact}-light.svg">')
+    s += f'<source media="(prefers-color-scheme: dark)" srcset="./assets/{base}-dark.svg">'
+    tag = f'<picture>{s}<img src="./assets/{base}-light.svg" width="{width}" alt="{esc(alt)}"></picture>'
     return f'<a href="{href}">{tag}</a>' if href else tag
 
 
-def tech_inline(names, size, p="./assets"):
-    return " ".join(f'<img src="{p}/tech/{slug(n)}.svg" width="{size}" height="{size}" align="middle" alt="{esc(n)}" title="{esc(n)}">' for n in names)
+def icon_h(n):
+    return f'<img src="./assets/icons/{n}.svg" width="20" height="20" align="top" alt="">'
 
 
-def tech_named(names, size, p="./assets"):
-    return " &nbsp; ".join(f'<img src="{p}/tech/{slug(n)}.svg" width="{size}" height="{size}" align="middle" alt=""> {esc(n)}' for n in names)
-
-
-def cards_grid(lang, style, p="./assets"):
-    # largura fixa: 2 por linha no desktop; no celular o max-width:100% do GitHub empilha
-    out = [pic(f"card-{pr['slug']}-{lang}", f"{pr['title'][lang]} — {pr['short'][lang]}", "388", pr["href"][lang], p=p)
-           for pr in PROJECTS]
-    return "<p>\n" + "\n".join(out) + "\n</p>"
-
-
-def ico(n, s=16, p="./assets"):
-    return f'<img src="{p}/icons/{n}.svg" width="{s}" height="{s}" align="top" alt="">'
-
-
-def readme(variant: str, lang: str, p: str = "./assets") -> str:
+def readme(lang, widths):
     t = TXT[lang]
-    how_inline = " &nbsp;·&nbsp; ".join(f"{ico(ic, 16, p)} **{a if lang == 'pt' else c}**" for ic, a, b, c, d in PRINCIPLES)
-    L: list[str] = []
-    if variant == "a":  # Editorial: nativo, cards completos
-        L += [pic(f"header-{lang}", f"Gabriel Bitencourt — {t['title']}", "560", p=p), "", t["bio"], "", t["links"](), ""]
-        L += [f"### {t['h_stack']}", "", f"{tech_named(CORE, 20, p)}", "",
-              f"**{t['extra']}:** {' · '.join(EXTRA)}", ""]
-        L += [f"### {t['h_projects']}", "", cards_grid(lang, "", p), ""]
-        L += [f"### {t['h_how']}", ""]
-        for ic, a, b, c, d in PRINCIPLES:
-            L += [f"{ico(ic, 16, p)} **{a if lang == 'pt' else c}** · {b if lang == 'pt' else d}<br>"]
-        L[-1] = L[-1].removesuffix("<br>")
-        L += ["", t["edu"], ""]
-    elif variant == "b":  # Painel: banner com stack, princípios em faixa
-        L += [pic(f"banner-{lang}", f"Gabriel Bitencourt — {t['title']}", "100%", compact=f"banner-compact-{lang}", p=p), "",
-              t["bio"], "", t["links"](), "",
-              f"**{t['extra']}:** {' · '.join(EXTRA)}", ""]
-        L += [f"### {t['h_projects']}", "", cards_grid(lang, "", p), ""]
-        L += [f"### {t['h_how']}", "", pic(f"principles-{lang}", t["h_how"], "100%", compact=f"principles-compact-{lang}", p=p), ""]
-        L += [t["edu"], ""]
-    else:  # c — Denso: cabeçalho, stack em duas linhas, cards enxutos, princípios em uma linha
-        L += [pic(f"header-{lang}", f"Gabriel Bitencourt — {t['title']}", "480", p=p), "", t["bio"], "", t["links"](), ""]
-        L += [tech_inline(CORE, 32, p), "", f"**{t['extra']}:** {' · '.join(EXTRA)}", ""]
-        L += [cards_grid(lang, "-slim", p), ""]
-        L += [how_inline, "", t["edu"], ""]
+    L = [pic(f"banner-{lang}", f"Gabriel Bitencourt — {t['title']}. {t['core']}: {', '.join(CORE)}",
+             "100%", compact=f"banner-compact-{lang}"), ""]
+    L += ["<p>"] + [pic(f"btn-{lang}-{i}", lbl, str(widths[(lang, i)]), href)
+                    for i, (lbl, href, _, _) in enumerate(t["btn"])] + ["</p>", ""]
+    L += [t["bio"], "", f"**{t['extra']}:** {' · '.join(EXTRA)}", ""]
+    L += [f"### {icon_h('folder-kanban')} {t['h_projects']}", "", "<p>"]
+    L += [pic(f"card-{p['slug']}-{lang}", f"{p['title'][lang]} — {p['desc'][lang]}", "388", p["href"][lang]) for p in PROJECTS]
+    L += ["</p>", "", f"<sub>{t['projects_note']}</sub>", ""]
+    L += [f"### {icon_h('workflow')} {t['h_how']}", "",
+          pic(f"principles-{lang}", t["h_how"], "100%", compact=f"principles-compact-{lang}"), "",
+          pic(f"education-{lang}", " — ".join(t["edu"][1:]), "100%", compact=f"education-compact-{lang}"), ""]
     return "\n".join(L)
 
 
-def main() -> None:
+def main():
     global SI, LU
     ap = argparse.ArgumentParser()
     ap.add_argument("--si", type=Path, required=True)
     ap.add_argument("--lucide", type=Path, required=True)
     a = ap.parse_args()
     SI, LU = a.si, a.lucide
-    for d in ("tech", "icons"):
-        (A / d).mkdir(parents=True, exist_ok=True)
-    for n in TECH:
-        (A / "tech" / f"{slug(n)}.svg").write_text(tech_tile(n), encoding="utf-8")
-    for n in {p[0] for p in PRINCIPLES}:
-        (A / "icons" / f"{n}.svg").write_text(inline_icon(n), encoding="utf-8")
-    H = max(card_height(p, l, False) for p in PROJECTS for l in TXT)
-    Hs = max(card_height(p, l, True) for p in PROJECTS for l in TXT)
+    if A.exists():
+        for f in A.rglob("*.svg"):
+            f.unlink()
+    (A / "icons").mkdir(parents=True, exist_ok=True)
+    for n in ("folder-kanban", "workflow"):
+        raw = re.sub(r"<!--.*?-->\s*", "", (LU / f"{n}.svg").read_text(), flags=re.S)
+        (A / "icons" / f"{n}.svg").write_text(raw.replace("currentColor", BRAND), encoding="utf-8")
+    H = max(card_layout(p, l)[2] for p in PROJECTS for l in TXT)
+    widths = {}
     for lang in TXT:
         for th in TH:
-            w = lambda name, s: (A / f"{name}-{lang}-{th}.svg").write_text(s, encoding="utf-8")
-            w("header", header(lang, th))
-            w("banner", banner(lang, th))
-            w("banner-compact", banner(lang, th, True))
-            w("principles", principles(lang, th))
-            w("principles-compact", principles(lang, th, True))
+            def w(name, s):
+                (A / f"{name}-{th}.svg").write_text(s, encoding="utf-8")
+            w(f"banner-{lang}", banner(lang, th))
+            w(f"banner-compact-{lang}", banner(lang, th, True))
+            w(f"principles-{lang}", principles(lang, th))
+            w(f"principles-compact-{lang}", principles(lang, th, True))
+            w(f"education-{lang}", education(lang, th))
+            w(f"education-compact-{lang}", education(lang, th, True))
             for p in PROJECTS:
-                w(f"card-{p['slug']}", card(p, lang, th, Hs, slim=True))
-    for v in "abc":
-        d = ROOT / "proposals" / v
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "README.md").write_text(readme(v, "pt", "../../assets"), encoding="utf-8")
-        (d / "README.en.md").write_text(readme(v, "en", "../../assets"), encoding="utf-8")
-    print("ok", H, Hs)
+                w(f"card-{p['slug']}-{lang}", card(p, lang, th, H))
+            for i, (lbl, _, icon, primary) in enumerate(TXT[lang]["btn"]):
+                s, bw = button(lbl, icon, th, primary)
+                w(f"btn-{lang}-{i}", s)
+                widths[(lang, i)] = bw
+    for lang in TXT:
+        (ROOT / TXT[lang]["file"]).write_text(readme(lang, widths), encoding="utf-8")
+    print("ok", H)
 
 
 if __name__ == "__main__":
