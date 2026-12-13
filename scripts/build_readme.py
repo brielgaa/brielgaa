@@ -27,7 +27,7 @@ T = {
             "Os projetos abaixo partem de fontes que não combinam entre si (planilhas exportadas à mão, endereços incompletos, "
             "registros de obra) e terminam em dados confiáveis, com o motivo de cada decisão registrado.",
         ],
-        links=f'**[Portfólio e estudos de caso ↗](https://brielga.dev)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · '
+        links=f'**[Portfólio e estudos de caso: brielga.dev](https://brielga.dev)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · '
               f'[gsbiten@gmail.com](mailto:gsbiten@gmail.com) · São Paulo, Brasil',
         h_projects="Projetos",
         projects_note="Projetos de uso interno levam ao estudo de caso no portfólio, sem código nem dados da operação.",
@@ -83,7 +83,7 @@ T = {
             "The projects below start from sources that don't line up (hand-exported spreadsheets, incomplete addresses, "
             "roadwork records) and end in reliable data, with the reason behind every decision on record.",
         ],
-        links=f'**[Portfolio and case studies ↗](https://brielga.dev/en)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · '
+        links=f'**[Portfolio and case studies: brielga.dev](https://brielga.dev/en)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · '
               f'[gsbiten@gmail.com](mailto:gsbiten@gmail.com) · São Paulo, Brazil',
         h_projects="Projects",
         projects_note="Internal projects link to the case study in my portfolio, with no code or operational data.",

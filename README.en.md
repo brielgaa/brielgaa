@@ -6,7 +6,7 @@ I started in 2019 with spreadsheets and reports in water and sanitation operatio
 
 The projects below start from sources that don't line up (hand-exported spreadsheets, incomplete addresses, roadwork records) and end in reliable data, with the reason behind every decision on record.
 
-**[Portfolio and case studies ↗](https://brielga.dev/en)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · [gsbiten@gmail.com](mailto:gsbiten@gmail.com) · São Paulo, Brazil
+**[Portfolio and case studies: brielga.dev](https://brielga.dev/en)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · [gsbiten@gmail.com](mailto:gsbiten@gmail.com) · São Paulo, Brazil
 
 ### <img src="./assets/icons/folder-kanban.svg" width="20" height="20" align="top" alt=""> Projects
 

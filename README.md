@@ -6,7 +6,7 @@ Comecei em 2019 com planilhas e relatórios em operações de saneamento. Hoje t
 
 Os projetos abaixo partem de fontes que não combinam entre si (planilhas exportadas à mão, endereços incompletos, registros de obra) e terminam em dados confiáveis, com o motivo de cada decisão registrado.
 
-**[Portfólio e estudos de caso ↗](https://brielga.dev)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · [gsbiten@gmail.com](mailto:gsbiten@gmail.com) · São Paulo, Brasil
+**[Portfólio e estudos de caso: brielga.dev](https://brielga.dev)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · [gsbiten@gmail.com](mailto:gsbiten@gmail.com) · São Paulo, Brasil
 
 ### <img src="./assets/icons/folder-kanban.svg" width="20" height="20" align="top" alt=""> Projetos
 
