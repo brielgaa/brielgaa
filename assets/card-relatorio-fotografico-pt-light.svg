@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="333" viewBox="0 0 434 333" role="img" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Relatório fotográfico: Cada vistoria reúne fotos de fachada, área e medições. Um modelo classifica as fotos em quatro tipos, organiza as evidências e gera o relatório técnico em PDF. A montagem do documento deixa de depender de ordenar fotos à mão.</title>
+<rect x=".5" y=".5" width="433" height="332" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="24" y="22" width="40" height="40" rx="9" fill="#1a7f37" fill-opacity=".08" stroke="#1a7f37" stroke-opacity=".4"/>
+<g transform="translate(34 32) scale(0.8333)" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="1" />
+  <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></g>
+<text x="76" y="37" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#59636e">VISÃO COMPUTACIONAL · AUTOMAÇÃO</text>
+<text x="76" y="60" font-size="21" font-weight="700" fill="#1f2328">Relatório fotográfico</text>
+<line x1="24" y1="84" x2="410" y2="84" stroke="#d1d9e0"/>
+<rect x="311.4" y="73" width="98.6" height="22" rx="11" fill="#ffffff" stroke="#d1d9e0"/><circle cx="323.4" cy="84" r="3.5" fill="#59636e"/><text x="332.4" y="88.3" font-size="11.5" fill="#59636e">Uso interno</text>
+<text x="24" y="122" font-size="15" fill="#1f2328">Cada vistoria reúne fotos de fachada, área e</text><text x="24" y="143" font-size="15" fill="#1f2328">medições. Um modelo classifica as fotos em</text><text x="24" y="164" font-size="15" fill="#1f2328">quatro tipos, organiza as evidências e gera o</text><text x="24" y="185" font-size="15" fill="#1f2328">relatório técnico em PDF.</text><text x="24" y="216" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#1a7f37">DIFERENCIAL</text><text x="24" y="235" font-size="13.5" fill="#59636e">A montagem do documento deixa de depender de ordenar</text><text x="24" y="254" font-size="13.5" fill="#59636e">fotos à mão.</text>
+<rect x="24" y="293" width="57.7" height="24" rx="6" fill="#1a7f37" fill-opacity=".08" stroke="#1a7f37" stroke-opacity=".35"/><text x="52.9" y="309.2" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#1a7f37">Python</text><rect x="87.7" y="293" width="85.5" height="24" rx="6" fill="#1a7f37" fill-opacity=".08" stroke="#1a7f37" stroke-opacity=".35"/><text x="130.4" y="309.2" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#1a7f37">TensorFlow</text><rect x="179.2" y="293" width="57.7" height="24" rx="6" fill="#1a7f37" fill-opacity=".08" stroke="#1a7f37" stroke-opacity=".35"/><text x="208.0" y="309.2" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#1a7f37">OpenCV</text>
+<text x="392" y="311" text-anchor="end" font-size="13.5" font-weight="600" fill="#1a7f37">Estudo de caso</text><g transform="translate(394 298) scale(0.6667)" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></g>
+</svg>
