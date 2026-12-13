@@ -9,7 +9,7 @@ Trabalho com dados em ambientes corporativos: construo pipelines ETL, automatizo
 
 Gosto de problemas em que os dados chegam inconsistentes, de fontes que não conversam entre si, e precisam virar algo confiável e auditável.
 
-[LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · São Paulo, Brasil
+[LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · [Portfolio](https://brielga.dev) · São Paulo, Brasil
 
 ---
 
