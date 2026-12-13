@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="230" viewBox="0 0 420 230" font-family="Segoe UI,Helvetica,Arial,sans-serif">
+<title>GeoFusion: Concilia notificações viárias com recapeamento. Resolução de logradouros por evidência, nível de confiança da geometria, auditoria, testes e CI.</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FB950" stop-opacity=".16"/><stop offset=".55" stop-color="#0D1117" stop-opacity="0"/></linearGradient></defs>
+<rect x=".5" y=".5" width="419" height="229" rx="16" fill="#0D1117" stroke="#30363D"/>
+<rect x=".5" y=".5" width="419" height="229" rx="16" fill="url(#g)"/>
+<rect x="24" y="22" width="48" height="48" rx="12" fill="#3FB950" fill-opacity=".15" stroke="#3FB950" stroke-opacity=".5"/>
+<g transform="translate(34 32) scale(1.1667)" fill="none" stroke="#3FB950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0" />
+  <path d="M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197" />
+  <circle cx="12" cy="8" r="2" /></g>
+<text x="86" y="40" font-size="10.5" letter-spacing="2" font-weight="600" fill="#7D8590">DATA ENGINEERING · GEO</text>
+<text x="86" y="64" font-size="22" font-weight="700" fill="#3FB950">GeoFusion</text>
+<line x1="24" y1="90" x2="396" y2="90" stroke="#30363D"/>
+<text x="24" y="118" font-size="13.5" fill="#9DA7B3">Concilia notificações viárias com recapeamento.</text><text x="24" y="138" font-size="13.5" fill="#9DA7B3">Resolução de logradouros por evidência, nível de</text><text x="24" y="158" font-size="13.5" fill="#9DA7B3">confiança da geometria, auditoria, testes e CI.</text><rect x="24" y="178" width="62.400000000000006" height="26" rx="13" fill="#3FB950" fill-opacity=".12" stroke="#3FB950" stroke-opacity=".45"/><text x="55.2" y="195.5" text-anchor="middle" font-size="12" font-family="Consolas,Menlo,monospace" fill="#3FB950">Python</text><rect x="94.4" y="178" width="62.400000000000006" height="26" rx="13" fill="#3FB950" fill-opacity=".12" stroke="#3FB950" stroke-opacity=".45"/><text x="125.60000000000001" y="195.5" text-anchor="middle" font-size="12" font-family="Consolas,Menlo,monospace" fill="#3FB950">Pandas</text><rect x="164.8" y="178" width="84.60000000000001" height="26" rx="13" fill="#3FB950" fill-opacity=".12" stroke="#3FB950" stroke-opacity=".45"/><text x="207.10000000000002" y="195.5" text-anchor="middle" font-size="12" font-family="Consolas,Menlo,monospace" fill="#3FB950">Streamlit</text><rect x="300" y="178" width="96" height="26" rx="13" fill="none" stroke="#3D444D"/><text x="348.0" y="195.5" text-anchor="middle" font-size="12.5" fill="#E6EDF3">Código ↗</text>
+</svg>
