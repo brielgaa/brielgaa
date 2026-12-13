@@ -97,6 +97,22 @@ def header(lang: str, theme: str) -> str:
 </svg>'''
 
 
+def header_compact(lang: str, theme: str) -> str:
+    """Cabeçalho para telas estreitas: sem diagrama, tipografia maior."""
+    t, c = THEMES[theme], HEADER[lang]
+    parts = c["stack"].split(" · ")
+    l1, l2 = " · ".join(parts[:3]), " · ".join(parts[3:])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="434" height="200" viewBox="0 0 434 200" role="img" aria-labelledby="t d">
+<title id="t">Gabriel Bitencourt</title><desc id="d">{esc(c["desc"])}</desc>
+<rect x=".5" y=".5" width="433" height="199" rx="12" fill="{t["panel"]}" stroke="{t["border"]}"/>
+<g font-family="{SANS}">
+<text x="26" y="64" font-size="34" font-weight="700" fill="{t["accent"]}" letter-spacing="-0.6">Gabriel Bitencourt</text>
+<text x="26" y="100" font-size="18" fill="{t["text"]}">{esc(c["sub"])}</text>
+<g font-size="15" fill="{t["muted"]}" font-family="{MONO}"><text x="26" y="140">{esc(l1)}</text><text x="26" y="166">{esc(l2)}</text></g>
+</g>
+</svg>'''
+
+
 # ----------------------------------------------------------------- cards
 PROJECTS = [
     dict(slug="geofusion", icon="map-pinned", wide=True,
@@ -168,13 +184,13 @@ LABEL = dict(pt=dict(edge="DIFERENCIAL"), en=dict(edge="WHAT SETS IT APART"))
 def chips(tech, x, y, t, max_x):
     out = ""
     for name in tech:
-        w = 6.95 * len(name) + 16
+        w = 7.6 * len(name) + 18
         if x + w > max_x:
             break
         out += (f'<rect x="{x}" y="{y}" width="{w:.1f}" height="24" rx="6" fill="{t["chip_bg"]}" '
                 f'fill-opacity="{t["chip_bg_op"]}" stroke="{t["chip"]}" stroke-opacity=".35"/>'
-                f'<text x="{x + w / 2:.1f}" y="{y + 16.2}" text-anchor="middle" font-family="{MONO}" '
-                f'font-size="11.5" fill="{t["chip"]}">{esc(name)}</text>')
+                f'<text x="{x + w / 2:.1f}" y="{y + 16.6}" text-anchor="middle" font-family="{MONO}" '
+                f'font-size="12.5" fill="{t["chip"]}">{esc(name)}</text>')
         x += w + 6
     return out
 
@@ -182,7 +198,7 @@ def chips(tech, x, y, t, max_x):
 def needed_height(p: dict, lang: str) -> int:
     wide = p.get("wide", False)
     text_w = 470 if wide else 434 - 48
-    n = len(wrap(p["problem"][lang], text_w, 15)) * 21 + 10 + 19 + len(wrap(p["edge"][lang], text_w, 13.5)) * 19
+    n = len(wrap(p["problem"][lang], text_w, 15)) * 21 + 10 + 19 + len(wrap(p["edge"][lang], text_w, 14.5)) * 20
     flow = 100 + len(p.get("flow", {}).get(lang, [])) * 25 if wide else 0
     return max(122 + n, flow) + 60
 
@@ -195,28 +211,28 @@ def card(p: dict, lang: str, theme: str, H: int) -> str:
     text_w = 470 if wide else W - 48
     fs = 15
     plines = wrap(p["problem"][lang], text_w, fs)
-    elines = wrap(p["edge"][lang], text_w, 13.5)
+    elines = wrap(p["edge"][lang], text_w, 14.5)
     y = 122
     body = ""
     for ln in plines:
         body += f'<text x="24" y="{y}" font-size="{fs}" fill="{t["text"]}">{esc(ln)}</text>'
         y += 21
     y += 10
-    body += (f'<text x="24" y="{y}" font-size="10.5" font-weight="600" letter-spacing="1.6" '
+    body += (f'<text x="24" y="{y}" font-size="11.5" font-weight="600" letter-spacing="1.4" '
              f'fill="{t["accent"]}">{LABEL[lang]["edge"]}</text>')
     y += 19
     for ln in elines:
-        body += f'<text x="24" y="{y}" font-size="13.5" fill="{t["muted"]}">{esc(ln)}</text>'
-        y += 19
+        body += f'<text x="24" y="{y}" font-size="14.5" fill="{t["muted"]}">{esc(ln)}</text>'
+        y += 20
     content_bottom = y
     dot = t["accent"] if p["public"] else t["muted"]
     st = p["status"][lang]
-    st_w = 6.6 * len(st) + 26
+    st_w = 7.1 * len(st) + 28
     status = (f'<rect x="{W - 24 - st_w:.1f}" y="73" width="{st_w:.1f}" height="22" rx="11" fill="{t["bg"]}" stroke="{t["border"]}"/>'
               f'<circle cx="{W - 24 - st_w + 12:.1f}" cy="84" r="3.5" fill="{dot}"/>'
-              f'<text x="{W - 24 - st_w + 21:.1f}" y="88.3" font-size="11.5" fill="{t["muted"]}">{esc(st)}</text>')
+              f'<text x="{W - 24 - st_w + 21:.1f}" y="88.6" font-size="12.5" fill="{t["muted"]}">{esc(st)}</text>')
     link = p["link"][lang]
-    link_svg = (f'<text x="{W - 42}" y="{H - 22}" text-anchor="end" font-size="13.5" font-weight="600" '
+    link_svg = (f'<text x="{W - 42}" y="{H - 22}" text-anchor="end" font-size="14.5" font-weight="600" '
                 f'fill="{t["accent"]}">{esc(link)}</text>' + icon("arrow-up-right", W - 40, H - 35, 16, t["accent"]))
     side = ""
     if wide:
@@ -227,7 +243,7 @@ def card(p: dict, lang: str, theme: str, H: int) -> str:
             last = i == len(p["flow"][lang]) - 1
             side += (f'<circle cx="{sx + 6}" cy="{cy}" r="4.5" fill="{t["accent"] if last else t["panel"]}" '
                      f'stroke="{t["accent"]}" stroke-width="1.5"/>'
-                     f'<text x="{sx + 22}" y="{cy + 4.5}" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">{esc(step)}</text>')
+                     f'<text x="{sx + 22}" y="{cy + 4.5}" font-family="{MONO}" font-size="13.5" fill="{t["muted"]}">{esc(step)}</text>')
             if not last:
                 side += f'<line x1="{sx + 6}" y1="{cy + 5}" x2="{sx + 6}" y2="{cy + 20}" stroke="{t["accent"]}" stroke-opacity=".45"/>'
     assert content_bottom < H - 52, (p["slug"], lang, content_bottom)
@@ -237,7 +253,7 @@ def card(p: dict, lang: str, theme: str, H: int) -> str:
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["bg"]}" stroke="{t["border"]}"/>
 <rect x="24" y="22" width="40" height="40" rx="9" fill="{t["accent"]}" fill-opacity="{t["chip_bg_op"]}" stroke="{t["accent"]}" stroke-opacity=".4"/>
 {icon(p["icon"], 34, 32, 20, t["accent"])}
-<text x="76" y="37" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="{t["muted"]}">{esc(p["kicker"][lang])}</text>
+<text x="76" y="37" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="{t["muted"]}">{esc(p["kicker"][lang])}</text>
 <text x="76" y="60" font-size="21" font-weight="700" fill="{t["text"]}">{esc(title)}</text>
 <line x1="24" y1="84" x2="{W - 24}" y2="84" stroke="{t["border"]}"/>
 {status}
@@ -249,7 +265,7 @@ def card(p: dict, lang: str, theme: str, H: int) -> str:
 
 INLINE_ICONS = ["folder-kanban", "chart-no-axes-combined", "workflow", "wrench", "graduation-cap",
                 "scan-search", "refresh-cw", "shield-check", "flask-conical", "gauge", "feather",
-                "code-xml", "waypoints", "database", "chart-column", "map", "scan-eye", "hammer", "book-open"]
+                "book-open"]
 INLINE_COLOR = "#2da44e"  # legível nos temas claro e escuro
 
 
@@ -274,6 +290,7 @@ def main() -> None:
     for lang in ("pt", "en"):
         for theme in THEMES:
             (OUT / f"header-{lang}-{theme}.svg").write_text(header(lang, theme), encoding="utf-8")
+            (OUT / f"header-compact-{lang}-{theme}.svg").write_text(header_compact(lang, theme), encoding="utf-8")
             small_h = max(needed_height(p, l) for p in PROJECTS if not p.get("wide") for l in ("pt", "en"))
             for p in PROJECTS:
                 h = max(needed_height(p, l) for l in ("pt", "en")) if p.get("wide") else small_h

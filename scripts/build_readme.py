@@ -27,23 +27,23 @@ T = {
             "Os projetos abaixo partem de fontes que não combinam entre si (planilhas exportadas à mão, endereços incompletos, "
             "registros de obra) e terminam em dados confiáveis, com o motivo de cada decisão registrado.",
         ],
-        links=f'[LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · [Portfólio](https://brielga.dev) · '
+        links=f'**[Portfólio e estudos de caso ↗](https://brielga.dev)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · '
               f'[gsbiten@gmail.com](mailto:gsbiten@gmail.com) · São Paulo, Brasil',
         h_projects="Projetos",
         projects_note="Projetos de uso interno levam ao estudo de caso no portfólio, sem código nem dados da operação.",
         academic_title="Acadêmicos · Ciência da Computação",
-        academic_head="| Projeto | Stack | O que é |",
+        academic_head="| Projeto | O que é |",
         academic=[
             ("Nevou Cortes", f"{GH}/barbearia-nevou-cortes", "PHP · MySQL", "Agendamento web com perfis de cliente, barbeiro e administrador"),
             ("SistemaGame", f"{GH}/Projeto-Java-Uninove---SistemaGame", "Java · Swing", "Gestão de jogos, clientes e vendas com orientação a objetos"),
             ("O Estudante Universitário", f"{GH}/GODOT-GAME", "Godot · GDScript", "Jogo de plataforma 2D feito em equipe"),
         ],
         h_results="Resultados verificáveis",
-        results_head="| Resultado | Contexto | Fonte |",
+        results_head="| Resultado | Contexto e fonte |",
         results=[
             ("**376** testes automatizados", "GeoFusion · suíte pública com pytest e CI no GitHub Actions", f"[repositório]({GEOFUSION})"),
-            ("**21,8&nbsp;s&nbsp;→&nbsp;1,3&nbsp;s**", "GeoFusion · processo completo de uma consulta textual de rua e número, após índice SQLite com 217.212 trechos. "
-             "Respostas conferidas em 1.000 de 1.000 consultas", f"[benchmark]({PERF_DOC})"),
+            ("**21,8&nbsp;s&nbsp;→&nbsp;1,3&nbsp;s**", "GeoFusion · processo completo de uma consulta textual de rua e número, após índice SQLite com 217.212 trechos; "
+             "respostas conferidas em 1.000 de 1.000 consultas", f"[benchmark]({PERF_DOC})"),
             ("**82** testes automatizados", "Prumexa", "[estudo de caso](https://brielga.dev/projetos/prumexa)"),
             ("**≈&nbsp;7,5&nbsp;m** de RMSE", "GeoJardins · erro aproximado na validação independente da localização de endereços",
              "[estudo de caso](https://brielga.dev/projetos/geojardins)"),
@@ -60,7 +60,7 @@ T = {
         ],
         h_stack="Stack",
         stack_note="Em negrito, as tecnologias principais.",
-        stack_head="| | Área | Tecnologias |",
+        stack_head="| Área | Tecnologias |",
         stack=[
             ("code-xml", "Linguagens e consultas", "**Python** · **SQL (T-SQL)** · Java · PHP"),
             ("waypoints", "Engenharia de dados e ETL", "**Databricks** · **Pandas** · PySpark"),
@@ -83,23 +83,23 @@ T = {
             "The projects below start from sources that don't line up (hand-exported spreadsheets, incomplete addresses, "
             "roadwork records) and end in reliable data, with the reason behind every decision on record.",
         ],
-        links=f'[LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · [Portfolio](https://brielga.dev/en) · '
+        links=f'**[Portfolio and case studies ↗](https://brielga.dev/en)** · [LinkedIn](https://www.linkedin.com/in/gabrieldasilvabitencourt) · '
               f'[gsbiten@gmail.com](mailto:gsbiten@gmail.com) · São Paulo, Brazil',
         h_projects="Projects",
         projects_note="Internal projects link to the case study in my portfolio, with no code or operational data.",
         academic_title="Academic · Computer Science",
-        academic_head="| Project | Stack | What it is |",
+        academic_head="| Project | What it is |",
         academic=[
             ("Nevou Cortes", f"{GH}/barbearia-nevou-cortes", "PHP · MySQL", "Web booking system with customer, barber and admin roles"),
             ("SistemaGame", f"{GH}/Projeto-Java-Uninove---SistemaGame", "Java · Swing", "Game, customer and sales management with object-oriented design"),
             ("O Estudante Universitário", f"{GH}/GODOT-GAME", "Godot · GDScript", "2D platformer built as a team"),
         ],
         h_results="Verifiable results",
-        results_head="| Result | Context | Source |",
+        results_head="| Result | Context and source |",
         results=[
             ("**376** automated tests", "GeoFusion · public suite with pytest and CI on GitHub Actions", f"[repository]({GEOFUSION})"),
-            ("**21.8&nbsp;s&nbsp;→&nbsp;1.3&nbsp;s**", "GeoFusion · full process for a street-and-number text lookup, after a SQLite index with 217,212 segments. "
-             "Answers matched in 1,000 of 1,000 lookups", f"[benchmark]({PERF_DOC})"),
+            ("**21.8&nbsp;s&nbsp;→&nbsp;1.3&nbsp;s**", "GeoFusion · full process for a street-and-number text lookup, after a SQLite index with 217,212 segments; "
+             "answers matched in 1,000 of 1,000 lookups", f"[benchmark]({PERF_DOC})"),
             ("**82** automated tests", "Prumexa", "[case study](https://brielga.dev/en/projects/prumexa)"),
             ("**≈&nbsp;7.5&nbsp;m** RMSE", "GeoJardins · approximate error in the independent validation of address locations",
              "[case study](https://brielga.dev/en/projects/geojardins)"),
@@ -116,7 +116,7 @@ T = {
         ],
         h_stack="Stack",
         stack_note="In bold, my core tools.",
-        stack_head="| | Area | Technologies |",
+        stack_head="| Area | Technologies |",
         stack=[
             ("code-xml", "Languages and querying", "**Python** · **SQL (T-SQL)** · Java · PHP"),
             ("waypoints", "Data engineering and ETL", "**Databricks** · **Pandas** · PySpark"),
@@ -156,9 +156,9 @@ def picture(base: str, alt: str, width: str, href: str) -> str:
             f'</picture></a>')
 
 
-def featured(lang: str, alt: str, href: str) -> str:
-    """Card largo no desktop; versão compacta em telas com até 767 px."""
-    b = f"./assets/card-geofusion"
+def responsive(name: str, lang: str, alt: str, href: str) -> str:
+    """Imagem larga no desktop; versão compacta em telas com até 767 px."""
+    b = f"./assets/{name}"
     return (f'<a href="{href}"><picture>'
             f'<source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="{b}-compact-{lang}-dark.svg">'
             f'<source media="(max-width: 767px)" srcset="{b}-compact-{lang}-light.svg">'
@@ -169,7 +169,7 @@ def featured(lang: str, alt: str, href: str) -> str:
 
 def build(lang: str) -> str:
     t = T[lang]
-    out = [t["switch"], "", picture(f"header-{lang}", t["header_alt"], "100%", "https://brielga.dev" + ("/en" if lang == "en" else "")), ""]
+    out = [t["switch"], "", responsive("header", lang, t["header_alt"], "https://brielga.dev" + ("/en" if lang == "en" else "")), ""]
     out += [*[p + "\n" for p in t["bio"]], t["links"], ""]
 
     out += [f"### {icon('folder-kanban')} {t['h_projects']}", ""]
@@ -177,7 +177,7 @@ def build(lang: str) -> str:
     for slug, *_ in CARDS:
         hrefs[slug] = GEOFUSION if slug == "geofusion" else CASE[lang].format(SLUG_EN.get(slug, slug) if lang == "en" else slug)
     alt = {s: (a_pt if lang == "pt" else a_en) for s, a_pt, a_en in CARDS}
-    out.append(featured(lang, alt["geofusion"], hrefs["geofusion"]))
+    out.append(responsive("card-geofusion", lang, alt["geofusion"], hrefs["geofusion"]))
     out.append("")
     rest = [s for s, *_ in CARDS if s != "geofusion"]
     # largura fixa: dois por linha no desktop; no celular o max-width:100% do GitHub empilha um por linha
@@ -185,21 +185,21 @@ def build(lang: str) -> str:
     out += ['<p align="center">', cards, "</p>", ""]
     out += [f"<sub>{t['projects_note']}</sub>", ""]
 
-    out += [f"### {icon('chart-no-axes-combined')} {t['h_results']}", "", t["results_head"], "|---|---|---|"]
-    out += [f"| {a} | {b} | {c} |" for a, b, c in t["results"]]
+    # duas colunas: no celular sobra largura para o contexto, sem rolagem horizontal
+    out += [f"### {icon('chart-no-axes-combined')} {t['h_results']}", "", t["results_head"], "|---|---|"]
+    out += [f"| {a} | {b} · {c} |" for a, b, c in t["results"]]
     out += ["", f"<sub>{t['results_note']}</sub>", ""]
 
     out += [f"### {icon('workflow')} {t['h_principles']}", ""]
-    out += [f"{icon(i, 16)} **{h}:** {d}<br>" for i, h, d in t["principles"]]
-    out[-1] = out[-1].removesuffix("<br>")
-    out.append("")
+    for i, h, d in t["principles"]:
+        out += [f"{icon(i, 16)} **{h}:** {d}", ""]
 
-    out += [f"### {icon('wrench')} {t['h_stack']}", "", t["stack_head"], "|:-:|---|---|"]
-    out += [f"| {icon(i, 18)} | {a} | {b} |" for i, a, b in t["stack"]]
+    out += [f"### {icon('wrench')} {t['h_stack']}", "", t["stack_head"], "|---|---|"]
+    out += [f"| {a} | {b} |" for _, a, b in t["stack"]]
     out += ["", f"<sub>{t['stack_note']}</sub>", ""]
 
-    out += [f"### {icon('book-open')} {t['academic_title']}", "", t["academic_head"], "|---|---|---|"]
-    out += [f"| [{n}]({u}) | {s} | {d} |" for n, u, s, d in t["academic"]]
+    out += [f"### {icon('book-open')} {t['academic_title']}", "", t["academic_head"], "|---|---|"]
+    out += [f"| [{n}]({u})<br><sub>{s}</sub> | {d} |" for n, u, s, d in t["academic"]]
     out.append("")
 
     out += [f"### {icon('graduation-cap')} {t['h_education']}", "", t["education"], ""]
