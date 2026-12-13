@@ -21,7 +21,7 @@
 
 <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=py,java,php,mysql,sqlite,git,github,githubactions,vscode,powershell,selenium,godot&perline=12" width="667" alt="Python, Java, PHP, MySQL, SQLite, Git, GitHub, GitHub Actions, VS Code, PowerShell, Selenium, Godot"></a>
 <br>
-<img src="./assets/stack-dados.svg" width="498" alt="Pandas, PySpark, Databricks, Power BI, SQL Server, Oracle, Streamlit, Plotly, pytest">
+<img src="./assets/stack-dados-v2.svg" width="498" alt="Pandas, PySpark, Databricks, Power BI, SQL Server, Oracle, Streamlit, Plotly, pytest">
 
 ### <img src="./assets/icons/workflow.svg" width="20" align="top"> Como trabalho
 
