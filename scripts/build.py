@@ -65,6 +65,27 @@ def wrap(text, width, fs, k=0.53):
     return out + ([cur] if cur else [])
 
 
+def bwrap(text, width, fs, k=0.53):
+    """Quebra balanceada: mesmo número de linhas da quebra gulosa, mas sem palavra órfã no fim."""
+    base = wrap(text, width, fs, k)
+    n = len(base)
+    if n < 2:
+        return base
+    for target in range(len(text) // n, int(width / (fs * k)) + 1):
+        lines, cur = [], ""
+        for w in text.split():
+            c = f"{cur} {w}".strip()
+            if len(c) <= target:
+                cur = c
+            else:
+                lines.append(cur)
+                cur = w
+        lines.append(cur)
+        if len(lines) == n:
+            return lines
+    return base
+
+
 def tw(text, fs, k=0.56):
     return len(text) * fs * k
 
@@ -99,7 +120,9 @@ TXT = {
         bio=("Construo pipelines em Python e SQL que extraem, validam e mantêm o histórico de dados operacionais "
              "até o Power BI. Automatizo o que era manual e trato qualidade de dados como etapa do pipeline, "
              "não como revisão no fim."),
-        extra="Também uso", h_projects="Projetos em destaque", h_how="Como trabalho",
+        extra="Também uso", extra_groups=[("Dados", ["PySpark", "SQLite", "GeoPandas"]),
+                                           ("Automação e visão", ["Selenium", "OpenCV", "TensorFlow"]),
+                                           ("Qualidade e entrega", ["pytest", "GitHub Actions", "Docker"])], h_projects="Projetos em destaque", h_how="Como trabalho",
         projects_note="Projetos de uso interno levam ao estudo de caso no portfólio, sem código nem dados da operação.",
         btn=[("Portfólio", "https://brielga.dev", "globe", True), ("LinkedIn", LINKEDIN, "user-round", False),
              ("E-mail", f"mailto:{EMAIL}", "mail", False),
@@ -111,7 +134,9 @@ TXT = {
         bio=("I build Python and SQL pipelines that extract, validate and keep the history of operational data "
              "all the way to Power BI. I automate what used to be manual and treat data quality as a pipeline step, "
              "not a final review."),
-        extra="Also use", h_projects="Featured projects", h_how="How I work",
+        extra="Also use", extra_groups=[("Data", ["PySpark", "SQLite", "GeoPandas"]),
+                                         ("Automation and vision", ["Selenium", "OpenCV", "TensorFlow"]),
+                                         ("Quality and delivery", ["pytest", "GitHub Actions", "Docker"])], h_projects="Featured projects", h_how="How I work",
         projects_note="Internal projects link to the case study in my portfolio, with no code or operational data.",
         btn=[("Portfolio", "https://brielga.dev/en", "globe", True), ("LinkedIn", LINKEDIN, "user-round", False),
              ("Email", f"mailto:{EMAIL}", "mail", False), ("Português", GH, "languages", False)],
@@ -146,7 +171,7 @@ PROJECTS = [
          href=dict(pt="https://brielga.dev/projetos/geoinfra-datahub", en="https://brielga.dev/en/projects/geoinfra-datahub"),
          title=dict(pt="GeoInfra DataHub", en="GeoInfra DataHub"),
          kicker=dict(pt="ENGENHARIA DE DADOS", en="DATA ENGINEERING"),
-         status=dict(pt="Homologado", en="Validated"),
+         status=dict(pt="Homologação local", en="Local validation"),
          desc=dict(pt="Planilhas exportadas à mão viraram um pipeline que captura, valida e versiona dados para o Power BI.",
                    en="Hand-exported spreadsheets became a pipeline that captures, validates and versions data for Power BI."),
          hl=[dict(pt="Carga idempotente por hash da captura; reenviar o mesmo arquivo não duplica o histórico",
@@ -177,31 +202,36 @@ PROJECTS = [
 
 
 # ------------------------------------------------------------------ cabeçalho
+# Linhas da stack: todas preenchidas (sem célula vazia). Desktop 4 + 3; celular 2 + 3 + 2.
+ROWS_D = [["Python", "SQL", "Databricks", "Power BI"], ["SQL Server", "Pandas", "Git"]]
+ROWS_M = [["Python", "Databricks"], ["SQL", "Pandas", "Git"], ["SQL Server", "Power BI"]]
+
+
 def banner(lang, theme, compact=False):
     t, c = TH[theme], TXT[lang]
     if compact:
-        W, cols, x0, y0, chh = 434, 2, 24, 156, 38
+        W, x0, nfs, sfs, fs, chh = 434, 22, 34, 18, 15.5, 42
+        name_y, title_y, label_y, y0, rows = 58, 90, 124, 136, ROWS_M
     else:
-        W, cols, x0, y0, chh = 880, 4, 36, 168, 40
-    cw = (W - 2 * x0 + 8) / cols
-    rows = -(-len(CORE) // cols)
-    H = y0 + rows * (chh + 8) + 20
-    nfs, sfs = (34, 17) if compact else (46, 21)
+        W, x0, nfs, sfs, fs, chh = 880, 36, 46, 21, 14.5, 38
+        name_y, title_y, label_y, y0, rows = 62, 96, 128, 140, ROWS_D
+    H = y0 + len(rows) * (chh + 8) - 8 + 22
     b = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="{t["panel"]}" stroke="{t["border"]}"/>'
-         f'<rect x="1" y="26" width="4" height="{60 if compact else 72}" rx="2" fill="{BRAND}"/>'
-         f'<text x="{x0}" y="{62 if compact else 74}" font-size="{nfs}" font-weight="800" fill="{BRAND}" letter-spacing="-1">Gabriel Bitencourt</text>'
-         f'<text x="{x0}" y="{94 if compact else 112}" font-size="{sfs}" font-weight="500" fill="{t["text"]}">{esc(c["title"])}</text>'
-         f'<text x="{x0}" y="{y0 - 16}" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="{t["muted"]}">{esc(c["core"].upper())}</text>'
-         f'<line x1="{x0 + tw(c["core"].upper(), 11.5, 0.8) + 12:.0f}" y1="{y0 - 20}" x2="{W - x0}" y2="{y0 - 20}" stroke="{t["border"]}"/>')
-    for i, n in enumerate(CORE):
-        x = x0 + (i % cols) * cw
-        y = y0 + (i // cols) * (chh + 8)
-        w = cw - 8
-        assert tw(n, 14.5, 0.6) + chh + 8 < w, (n, w)
-        b += (f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{chh}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>'
-              f'<rect x="{x + 6:.1f}" y="{y + 6}" width="{chh - 12}" height="{chh - 12}" rx="7" fill="{TILE_BG}"/>'
-              f'{glyph(n, x + 6 + (chh - 12 - 18) / 2, y + 6 + (chh - 12 - 18) / 2, 18)}'
-              f'<text x="{x + chh + 4:.1f}" y="{y + chh / 2 + 5}" font-size="14.5" font-weight="600" fill="{t["text"]}">{esc(n)}</text>')
+         f'<rect x="1" y="{name_y - 40}" width="4" height="{title_y - name_y + 48}" rx="2" fill="{BRAND}"/>'
+         f'<text x="{x0}" y="{name_y}" font-size="{nfs}" font-weight="800" fill="{BRAND}" letter-spacing="-1">Gabriel Bitencourt</text>'
+         f'<text x="{x0}" y="{title_y}" font-size="{sfs}" font-weight="500" fill="{t["text"]}">{esc(c["title"])}</text>'
+         f'<text x="{x0}" y="{label_y}" font-size="{12 if compact else 11.5}" font-weight="700" letter-spacing="1.6" fill="{t["muted"]}">{esc(c["core"].upper())}</text>'
+         f'<line x1="{x0 + tw(c["core"].upper(), 12, 0.8) + 12:.0f}" y1="{label_y - 4}" x2="{W - x0}" y2="{label_y - 4}" stroke="{t["border"]}"/>')
+    for r, names in enumerate(rows):
+        cw = (W - 2 * x0 + 8) / len(names)
+        for i, n in enumerate(names):
+            x, y, w = x0 + i * cw, y0 + r * (chh + 8), cw - 8
+            ic = chh - 12
+            assert tw(n, fs, 0.6) + chh + 6 < w, (n, w)
+            b += (f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{chh}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+                  f'<rect x="{x + 6:.1f}" y="{y + 6}" width="{ic}" height="{ic}" rx="7" fill="{TILE_BG}"/>'
+                  f'{glyph(n, x + 6 + (ic - 18) / 2, y + 6 + (ic - 18) / 2, 18)}'
+                  f'<text x="{x + chh + 4:.1f}" y="{y + chh / 2 + fs * 0.36:.1f}" font-size="{fs}" font-weight="600" fill="{t["text"]}">{esc(n)}</text>')
     return svg(W, H, f"Gabriel Bitencourt — {c['title']}. {c['core']}: {', '.join(CORE)}", b)
 
 
@@ -219,55 +249,63 @@ def button(label, icon, theme, primary):
 
 
 # ------------------------------------------------------------------ cards
-def card_layout(p, lang):
+FD = dict(kick=11.5, title=20, st=12, desc=15.5, dlh=21, hl=13.5, hlh=18, chip=12, link=14)   # desktop
+FM = dict(kick=13, title=22, st=13.5, desc=17.5, dlh=24, hl=15.5, hlh=21, chip=13.5, link=16)   # celular
+
+
+def card_layout(p, lang, F=FD):
     W, pad = 434, 22
-    d = wrap(p["desc"][lang], W - 2 * pad, 15.5)
-    hls = [wrap(h[lang], W - 2 * pad - 22, 13.5) for h in p["hl"]]
-    h = 98 + (len(d) - 1) * 21 + 12 + 18 + sum(len(x) * 18 + 8 for x in hls) + 44
-    return d, hls, h
+    d = bwrap(p["desc"][lang], W - 2 * pad, F["desc"], 0.51)
+    hls = [bwrap(h[lang], W - 2 * pad - 24, F["hl"], 0.52) for h in p["hl"]]
+    st_w = tw(p["status"][lang], F["st"], 0.56) + 30
+    kick_end = pad + 50 + tw(p["kicker"][lang], F["kick"], 0.8)
+    status_below = kick_end >= W - pad - st_w - 10          # no celular o status desce para baixo do título
+    top = 70 + (30 if status_below else 0)                 # linha divisória
+    y = top + 6 + F["desc"] * 1.1
+    y += (len(d) - 1) * F["dlh"] + 10 + F["hl"] * 1.2
+    y += sum(len(x) * F["hlh"] + 6 for x in hls) - F["hlh"] - 6
+    return d, hls, st_w, status_below, top, int(y + (66 if F is FM else 56))     # 62 = respiro + chips + margem
 
 
-def card(p, lang, theme, H):
+def card(p, lang, theme, H, F=FD):
     t = TH[theme]
     col = PCOLOR[p["color"]][0 if theme == "dark" else 1]
     W, pad = 434, 22
-    d, hls, _ = card_layout(p, lang)
+    d, hls, st_w, below, top, _ = card_layout(p, lang, F)
     title, st = p["title"][lang], p["status"][lang]
-    st_w = tw(st, 12, 0.56) + 30
-    assert pad + 50 + tw(p["kicker"][lang], 11.5, 0.74) < W - pad - st_w - 6, ("kicker", p["slug"], lang)
+    sx, sy = (pad + 50, 66) if below else (W - pad - st_w, 20)
     b = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t["bg"]}" stroke="{t["border"]}"/>'
-         f'<path d="M14 .5 H{W - 14} a13.5 13.5 0 0 1 13.5 13.5 V4 H.5 V14 A13.5 13.5 0 0 1 14 .5Z" fill="{col}" opacity="0"/>'
          f'<rect x="22" y="0" width="{W - 44}" height="3" rx="1.5" fill="{col}"/>'
-         f'<rect x="{pad}" y="22" width="38" height="38" rx="10" fill="{col}" fill-opacity="{t["op"]}" stroke="{col}" stroke-opacity=".45"/>'
-         f'{lu(p["icon"], pad + 9, 31, 20, col)}'
-         f'<text x="{pad + 50}" y="36" font-size="11.5" font-weight="700" letter-spacing="1.3" fill="{t["muted"]}">{esc(p["kicker"][lang])}</text>'
-         f'<text x="{pad + 50}" y="58" font-size="20" font-weight="700" fill="{t["text"]}">{esc(title)}</text>'
-         f'<rect x="{W - pad - st_w:.1f}" y="22" width="{st_w:.1f}" height="22" rx="11" fill="none" stroke="{t["border"]}"/>'
-         f'<circle cx="{W - pad - st_w + 12:.1f}" cy="33" r="3.5" fill="{col if p["public"] else t["muted"]}"/>'
-         f'<text x="{W - pad - st_w + 21:.1f}" y="37.2" font-size="12" fill="{t["muted"]}">{esc(st)}</text>'
-         f'<line x1="{pad}" y1="74" x2="{W - pad}" y2="74" stroke="{t["border"]}"/>')
-    y = 98
+         f'<rect x="{pad}" y="20" width="38" height="38" rx="10" fill="{col}" fill-opacity="{t["op"]}" stroke="{col}" stroke-opacity=".45"/>'
+         f'{lu(p["icon"], pad + 9, 29, 20, col)}'
+         f'<text x="{pad + 50}" y="34" font-size="{F["kick"]}" font-weight="700" letter-spacing="1.3" fill="{t["muted"]}">{esc(p["kicker"][lang])}</text>'
+         f'<text x="{pad + 50}" y="{34 + F["title"] + 2}" font-size="{F["title"]}" font-weight="700" fill="{t["text"]}">{esc(title)}</text>'
+         f'<rect x="{sx:.1f}" y="{sy}" width="{st_w:.1f}" height="{F["st"] + 10}" rx="{(F["st"] + 10) / 2}" fill="none" stroke="{t["border"]}"/>'
+         f'<circle cx="{sx + 12:.1f}" cy="{sy + (F["st"] + 10) / 2}" r="3.5" fill="{col if p["public"] else t["muted"]}"/>'
+         f'<text x="{sx + 21:.1f}" y="{sy + (F["st"] + 10) / 2 + F["st"] * 0.36:.1f}" font-size="{F["st"]}" fill="{t["muted"]}">{esc(st)}</text>'
+         f'<line x1="{pad}" y1="{top}" x2="{W - pad}" y2="{top}" stroke="{t["border"]}"/>')
+    y = top + 6 + F["desc"] * 1.1
     for ln in d:
-        b += f'<text x="{pad}" y="{y}" font-size="15.5" fill="{t["text"]}">{esc(ln)}</text>'
-        y += 21
-    y += 12
+        b += f'<text x="{pad}" y="{y:.1f}" font-size="{F["desc"]}" fill="{t["text"]}">{esc(ln)}</text>'
+        y += F["dlh"]
+    y += 10 - F["dlh"] + F["hl"] * 1.2
     for lines in hls:
-        b += lu("check", pad, y - 13, 15, col, 2.6)
+        b += lu("check", pad, y - F["hl"] + 1, F["hl"] + 1, col, 2.6)
         for ln in lines:
-            b += f'<text x="{pad + 22}" y="{y}" font-size="13.5" font-weight="600" fill="{col}">{esc(ln)}</text>'
-            y += 18
-        y += 8
-    assert y < H - 40, (p["slug"], lang, y, H)
-    x = pad
+            b += f'<text x="{pad + 24}" y="{y:.1f}" font-size="{F["hl"]}" font-weight="600" fill="{col}">{esc(ln)}</text>'
+            y += F["hlh"]
+        y += 6
+    assert y - F["hlh"] - 6 < H - 48, (p["slug"], lang, y, H)
+    x, ch = pad, F["chip"] + 12
     for n in p["tech"]:
-        w = tw(n, 12, 0.62) + 18
-        if x + w > W - 150:
+        w = tw(n, F["chip"], 0.62) + 18
+        if x + w > W - (tw(p["link"][lang], F["link"], 0.6) + 60):
             break
-        b += (f'<rect x="{x:.1f}" y="{H - 40}" width="{w:.1f}" height="24" rx="7" fill="{col}" fill-opacity="{t["op"]}" stroke="{col}" stroke-opacity=".35"/>'
-              f'<text x="{x + w / 2:.1f}" y="{H - 23.6}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{col}">{esc(n)}</text>')
+        b += (f'<rect x="{x:.1f}" y="{H - 18 - ch}" width="{w:.1f}" height="{ch}" rx="7" fill="{col}" fill-opacity="{t["op"]}" stroke="{col}" stroke-opacity=".35"/>'
+              f'<text x="{x + w / 2:.1f}" y="{H - 18 - ch / 2 + F["chip"] * 0.36:.1f}" text-anchor="middle" font-family="{MONO}" font-size="{F["chip"]}" fill="{col}">{esc(n)}</text>')
         x += w + 6
-    b += (f'<text x="{W - pad - 20}" y="{H - 23}" text-anchor="end" font-size="14" font-weight="700" fill="{col}">{esc(p["link"][lang])}</text>'
-          f'{lu("arrow-up-right", W - pad - 17, H - 36, 16, col, 2.4)}')
+    b += (f'<text x="{W - pad - 21}" y="{H - 18 - ch / 2 + F["link"] * 0.36:.1f}" text-anchor="end" font-size="{F["link"]}" font-weight="700" fill="{col}">{esc(p["link"][lang])}</text>'
+          f'{lu("arrow-up-right", W - pad - 17, H - 18 - ch / 2 - 8, 16, col, 2.4)}')
     alt = f'{title}: {p["desc"][lang]} ' + " ".join(h[lang] + "." for h in p["hl"])
     return svg(W, H, alt, b)
 
@@ -276,7 +314,7 @@ def card(p, lang, theme, H):
 def principles(lang, theme, compact=False):
     t = TH[theme]
     cols = 2 if compact else 5
-    W, gap, ch = (434 if compact else 880), 10, (158 if compact else 150)
+    W, gap, ch = (434 if compact else 880), 10, (166 if compact else 138)
     cw = (W - (cols - 1) * gap) / cols
     rows = -(-len(PRINCIPLES) // cols)
     H = rows * ch + (rows - 1) * gap
@@ -284,14 +322,14 @@ def principles(lang, theme, compact=False):
     for i, (ic, pt_t, pt_d, en_t, en_d) in enumerate(PRINCIPLES):
         title, desc = (pt_t, pt_d) if lang == "pt" else (en_t, en_d)
         x, y = (i % cols) * (cw + gap), (i // cols) * (ch + gap)
-        tfs, dfs = (16, 15) if compact else (13.5, 13)
+        tfs, dfs = (17, 16) if compact else (13.5, 13)
         lines = wrap(desc, cw - 30, dfs, 0.52)
         assert len(lines) <= 3 and tw(title, 14, 0.5) < cw - 26, (title, lines)
         b += (f'<rect x="{x + .5:.1f}" y="{y + .5}" width="{cw - 1:.1f}" height="{ch - 1}" rx="12" fill="{t["panel"]}" stroke="{t["border"]}"/>'
               f'<rect x="{x + 16:.1f}" y="{y + 16}" width="34" height="34" rx="9" fill="{BRAND}" fill-opacity="{t["op"]}"/>'
               f'{lu(ic, x + 24, y + 24, 18, t["accent"])}'
-              f'<text x="{x + 15:.1f}" y="{y + 74}" font-size="{tfs}" font-weight="700" fill="{t["text"]}">{esc(title)}</text>'
-              + "".join(f'<text x="{x + 16:.1f}" y="{y + 96 + k * (dfs + 4)}" font-size="{dfs}" fill="{t["muted"]}">{esc(l)}</text>'
+              f'<text x="{x + 15:.1f}" y="{y + (74 if compact else 68)}" font-size="{tfs}" font-weight="700" fill="{t["text"]}">{esc(title)}</text>'
+              + "".join(f'<text x="{x + 16:.1f}" y="{y + (96 if compact else 88) + k * (dfs + 4)}" font-size="{dfs}" fill="{t["muted"]}">{esc(l)}</text>'
                         for k, l in enumerate(lines)))
     return svg(W, H, TXT[lang]["h_how"] + ": " + "; ".join((p[1] if lang == "pt" else p[3]) for p in PRINCIPLES), b)
 
@@ -300,16 +338,16 @@ def principles(lang, theme, compact=False):
 def education(lang, theme, compact=False):
     t = TH[theme]
     label, degree, detail = TXT[lang]["edu"]
-    W, H = (434, 96) if compact else (880, 68)
+    W, H = (434, 104) if compact else (880, 68)
     iy = 18 if compact else 16
     b = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["panel"]}" stroke="{t["border"]}"/>'
          f'<rect x="16" y="{iy}" width="36" height="36" rx="9" fill="{BRAND}" fill-opacity="{t["op"]}"/>'
          f'{lu("graduation-cap", 24, iy + 8, 20, t["accent"])}')
     if compact:
-        b += (f'<text x="66" y="32" font-size="11" font-weight="700" letter-spacing="1.4" fill="{t["muted"]}">{label}</text>'
-              f'<text x="66" y="54" font-size="15" font-weight="700" fill="{t["text"]}">{esc(degree)}</text>'
-              f'<text x="66" y="76" font-size="13.5" fill="{t["muted"]}">{esc(detail)}</text>')
-        assert 66 + tw(degree, 15, 0.58) < W - 12, degree
+        b += (f'<text x="66" y="33" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="{t["muted"]}">{label}</text>'
+              f'<text x="66" y="58" font-size="17" font-weight="700" fill="{t["text"]}">{esc(degree)}</text>'
+              f'<text x="66" y="84" font-size="15.5" fill="{t["muted"]}">{esc(detail)}</text>')
+        assert 66 + tw(degree, 17, 0.55) < W - 10, degree
     else:
         b += (f'<text x="66" y="30" font-size="11" font-weight="700" letter-spacing="1.4" fill="{t["muted"]}">{label}</text>'
               f'<text x="66" y="51" font-size="16.5" font-weight="700" fill="{t["text"]}">{esc(degree)}</text>'
@@ -338,9 +376,11 @@ def readme(lang, widths):
              "100%", compact=f"banner-compact-{lang}"), ""]
     L += ["<p>"] + [pic(f"btn-{lang}-{i}", lbl, str(widths[(lang, i)]), href)
                     for i, (lbl, href, _, _) in enumerate(t["btn"])] + ["</p>", ""]
-    L += [t["bio"], "", f"**{t['extra']}:** {' · '.join(EXTRA)}", ""]
+    groups = " &nbsp;·&nbsp; ".join(f"{g} " + " ".join(f"`{x}`" for x in xs) for g, xs in t["extra_groups"])
+    L += [t["bio"], "", f"**{t['extra']}** &nbsp; {groups}", ""]
     L += [f"### {icon_h('folder-kanban')} {t['h_projects']}", "", "<p>"]
-    L += [pic(f"card-{p['slug']}-{lang}", f"{p['title'][lang]} — {p['desc'][lang]}", "418", p["href"][lang]) for p in PROJECTS]
+    L += [pic(f"card-{p['slug']}-{lang}", f"{p['title'][lang]} — {p['desc'][lang]}", "418", p["href"][lang],
+              compact=f"card-compact-{p['slug']}-{lang}") for p in PROJECTS]
     L += ["</p>", "", f"<sub>{t['projects_note']}</sub>", ""]
     L += [f"### {icon_h('workflow')} {t['h_how']}", "",
           pic(f"principles-{lang}", t["h_how"], "100%", compact=f"principles-compact-{lang}"), "",
@@ -362,7 +402,9 @@ def main():
     for n in ("folder-kanban", "workflow"):
         raw = re.sub(r"<!--.*?-->\s*", "", (LU / f"{n}.svg").read_text(), flags=re.S)
         (A / "icons" / f"{n}.svg").write_text(raw.replace("currentColor", BRAND), encoding="utf-8")
-    H = max(card_layout(p, l)[2] for p in PROJECTS for l in TXT)
+    rows = [PROJECTS[0:2], PROJECTS[2:4]]
+    row_h = {(p["slug"], l): max(card_layout(q, l)[-1] for q in r) for r in rows for p in r for l in TXT}
+    H = row_h
     widths = {}
     for lang in TXT:
         for th in TH:
@@ -375,7 +417,9 @@ def main():
             w(f"education-{lang}", education(lang, th))
             w(f"education-compact-{lang}", education(lang, th, True))
             for p in PROJECTS:
-                w(f"card-{p['slug']}-{lang}", card(p, lang, th, H))
+                w(f"card-{p['slug']}-{lang}", card(p, lang, th, row_h[(p["slug"], lang)]))
+                hm = card_layout(p, lang, FM)[-1]
+                w(f"card-compact-{p['slug']}-{lang}", card(p, lang, th, hm, FM))
             for i, (lbl, _, icon, primary) in enumerate(TXT[lang]["btn"]):
                 s, bw = button(lbl, icon, th, primary)
                 w(f"btn-{lang}-{i}", s)
