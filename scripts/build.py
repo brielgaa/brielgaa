@@ -33,6 +33,8 @@ PCOLOR = {  # cor secundária por projeto: (escuro, claro)
     "purple": ("#BC8CFF", "#8250DF"), "amber": ("#E3B341", "#9A6700"),
 }
 TILE_BG = "#212830"
+CARD_W = 418  # largura dos cards no README; dois por linha + 4 px de espaço do GitHub
+FULL_W = str(2 * CARD_W + 4)  # imagens largas com a mesma largura da grade (não 100%: a página do arquivo é mais larga que o perfil)
 SI: Path
 LU: Path
 
@@ -386,18 +388,18 @@ def principles_alt(lang):
 def readme(lang, widths):
     t = TXT[lang]
     L = [pic(f"banner-{lang}", f"Gabriel Bitencourt — {t['title']}. {t['core']}: {', '.join(CORE)}",
-             "100%", compact=f"banner-compact-{lang}"), ""]
+             FULL_W, compact=f"banner-compact-{lang}"), ""]
     L += ["<p>"] + [pic(f"btn-{lang}-{i}", lbl, str(widths[(lang, i)]), href)
                     for i, (lbl, href, _, _) in enumerate(t["btn"])] + ["</p>", ""]
     groups = " &nbsp;·&nbsp; ".join(f"{g} " + " ".join(f"`{x}`" for x in xs) for g, xs in t["extra_groups"])
     L += [t["bio"], "", f"**{t['extra']}** &nbsp; {groups}", ""]
     L += [f"### {icon_h('folder-kanban')} {t['h_projects']}", "", "<p>"]
-    L += [pic(f"card-{p['slug']}-{lang}", card_alt(p, lang), "418", p["href"][lang],
+    L += [pic(f"card-{p['slug']}-{lang}", card_alt(p, lang), str(CARD_W), p["href"][lang],
               compact=f"card-compact-{p['slug']}-{lang}") for p in PROJECTS]
     L += ["</p>", "", f"<sub>{t['projects_note']}</sub>", ""]
     L += [f"### {icon_h('workflow')} {t['h_how']}", "",
-          pic(f"principles-{lang}", principles_alt(lang), "100%", compact=f"principles-compact-{lang}"), "",
-          pic(f"education-{lang}", " — ".join(t["edu"][1:]), "100%", compact=f"education-compact-{lang}"), ""]
+          pic(f"principles-{lang}", principles_alt(lang), FULL_W, compact=f"principles-compact-{lang}"), "",
+          pic(f"education-{lang}", " — ".join(t["edu"][1:]), FULL_W, compact=f"education-compact-{lang}"), ""]
     return "\n".join(L)
 
 
