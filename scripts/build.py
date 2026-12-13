@@ -210,7 +210,7 @@ def button(label, icon, theme, primary):
     t = TH[theme]
     fs, H = 14, 36
     W = int(tw(label, fs, 0.6) + 58)
-    fill, stroke = (BRAND, BRAND) if primary else (t["panel"], t["border"])
+    fill, stroke = ("#2F62E0", "#2F62E0") if primary else (t["panel"], t["border"])  # branco sobre #2F62E0 = 5,3:1
     fg = "#ffffff" if primary else t["text"]
     body = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="{fill}" stroke="{stroke}"/>'
             f'{lu(icon, 15, 9, 18, "#ffffff" if primary else t["accent"])}'
@@ -340,7 +340,7 @@ def readme(lang, widths):
                     for i, (lbl, href, _, _) in enumerate(t["btn"])] + ["</p>", ""]
     L += [t["bio"], "", f"**{t['extra']}:** {' · '.join(EXTRA)}", ""]
     L += [f"### {icon_h('folder-kanban')} {t['h_projects']}", "", "<p>"]
-    L += [pic(f"card-{p['slug']}-{lang}", f"{p['title'][lang]} — {p['desc'][lang]}", "388", p["href"][lang]) for p in PROJECTS]
+    L += [pic(f"card-{p['slug']}-{lang}", f"{p['title'][lang]} — {p['desc'][lang]}", "418", p["href"][lang]) for p in PROJECTS]
     L += ["</p>", "", f"<sub>{t['projects_note']}</sub>", ""]
     L += [f"### {icon_h('workflow')} {t['h_how']}", "",
           pic(f"principles-{lang}", t["h_how"], "100%", compact=f"principles-compact-{lang}"), "",
